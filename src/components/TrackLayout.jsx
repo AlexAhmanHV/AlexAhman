@@ -15,7 +15,11 @@ export default function TrackLayout({ lang, track }) {
     <>
       <Nav lang={lang} items={items} crossLink={crossLink} showLangToggle={isDev || isNeutral} />
       {/* key per adress: main monteras om vid varje sidbyte så att övergången spelas upp */}
-      <main key={pathname} className="pageShell routeTransition" data-page-shell>
+      <main
+        key={pathname}
+        className={`pageShell routeTransition${track === "hemsidor" ? " hw" : ""}`}
+        data-page-shell
+      >
         <Outlet />
       </main>
       <Footer lang={lang} links={items} track={track} />

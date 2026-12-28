@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../Seo";
+import EndCta from "../components/hemsidor/EndCta";
+import Faq from "../components/hemsidor/Faq";
+import PageHero from "../components/hemsidor/PageHero";
 import { SITE_URL } from "../routes";
 import { HOSTING, PACKAGES, formatKr } from "../packages";
 import { pagePath } from "../paths";
@@ -71,117 +74,101 @@ export default function Priser() {
         svOnly
       />
 
-      <section className="section fadeUp pricePage" style={{ borderTop: "none" }}>
-        <div className="container">
-          <div className="kicker">Hemsidor</div>
-          <h1 className="h2 pricePageTitle">Paket och priser</h1>
-          <p className="lede pricePageLede">
-            Tre paket med fast pris för företag och föreningar i Västervik med omnejd, och webbutik efter offert. Ingen moms tillkommer.
-          </p>
+      <PageHero
+        title="Paket och priser"
+        lede="Tre paket med fast pris för företag och föreningar i Västervik med omnejd, och webbutik efter offert. Ingen moms tillkommer."
+      />
 
-          <div className="priceGrid">
-            {PACKAGES.map((p) => (
-              <article className={`priceCard${p.featured ? " isFeatured" : ""}`} key={p.id}>
-                {p.featured ? <span className="priceBadge">Vanligast</span> : null}
-                <h2 className="priceName">{p.name}</h2>
-                <p className="priceFit">{p.fit}</p>
-                <p className="priceAmount">
-                  <span className="priceFrom">från</span> {formatKr(p.price)}
+      <section className="hwBlock">
+        <div className="hwInner">
+          {PACKAGES.map((p) => (
+            <article className={`hwPack${p.featured ? " isFeatured" : ""}`} key={p.id}>
+              <div>
+                <h2>{p.name}</h2>
+                {p.featured ? <p className="hwPackTag">Vanligast</p> : null}
+                <p>{p.fit}</p>
+              </div>
+              <ul className="hwPlain">
+                {p.includes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div>
+                <p className="hwPrice">
+                  <span className="hwPriceFrom">från</span> {formatKr(p.price)}
                 </p>
-                <ul className="priceIncludes">
-                  {p.includes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p className="priceDelivery">Leverans {p.delivery}</p>
-                <div className="priceActions">
-                  <Link className="btn priceCta" to={pagePath("hemsidorKontakt")}>
+                <p>Leverans {p.delivery}</p>
+                <div className="hwActions">
+                  <Link className={`hwBtn ${p.featured ? "isWarm" : "isDark"}`} to={pagePath("hemsidorKontakt")}>
                     Välj {p.name}
                   </Link>
-                  <a className="btn priceExampleBtn" href={p.demo.href} aria-label={p.demo.label}>
+                  <a className="hwBtn isLine" href={p.demo.href} aria-label={p.demo.label}>
                     Se exempel
                   </a>
                 </div>
-              </article>
-            ))}
-            <article className="priceCard">
-              <h2 className="priceName">Webbutik</h2>
-              <p className="priceFit">För butiken som vill sälja på nätet.</p>
-              <p className="priceAmount">Offert</p>
-              <ul className="priceIncludes">
-                <li>Sortiment med varianter, till exempel storlek och färg</li>
-                <li>Lagersaldo per variant och reapriser</li>
-                <li>Varukorg, rabattkoder och kassa</li>
-                <li>Admin där ni ser ordrar och sköter lager och priser</li>
-              </ul>
-              <p className="priceDelivery">Pris och leverans efter vad ni behöver</p>
-              <div className="priceActions">
-                <Link className="btn priceCta" to={pagePath("hemsidorKontakt")}>
+              </div>
+            </article>
+          ))}
+          <article className="hwPack">
+            <div>
+              <h2>Webbutik</h2>
+              <p>För butiken som vill sälja på nätet.</p>
+            </div>
+            <ul className="hwPlain">
+              <li>Sortiment med varianter, till exempel storlek och färg</li>
+              <li>Lagersaldo per variant och reapriser</li>
+              <li>Varukorg, rabattkoder och kassa</li>
+              <li>Admin där ni ser ordrar och sköter lager och priser</li>
+            </ul>
+            <div>
+              <p className="hwPrice">Offert</p>
+              <p>Pris och leverans efter vad ni behöver</p>
+              <div className="hwActions">
+                <Link className="hwBtn isDark" to={pagePath("hemsidorKontakt")}>
                   Be om offert
                 </Link>
-                <a className="btn priceExampleBtn" href="/exempel/golfbutik/" aria-label="Se exempel: Tidvatten Golf">
+                <a className="hwBtn isLine" href="/exempel/golfbutik/" aria-label="Se exempel: Tidvatten Golf">
                   Se exempel
                 </a>
               </div>
-            </article>
-          </div>
-
-          <p className="priceNote">Exemplen är påhittade verksamheter med bilder från Unsplash. Riktiga kunder får sina egna bilder.</p>
-
-          <section className="priceHosting" aria-labelledby="drift">
-            <h2 id="drift" className="priceSectionTitle">
-              Drift och underhåll
-            </h2>
-            <p className="priceHostingLede">
-              Vill ni slippa tänka på tekniken efter lanseringen? Välj ett driftavtal per månad.
-            </p>
-            <div className="priceHostingGrid">
-              {HOSTING.map((h) => (
-                <div className="priceHostingItem" key={h.name}>
-                  <p className="priceHostingName">
-                    {h.name} <span>från {formatKr(h.price)}/mån</span>
-                  </p>
-                  <p>{h.includes}</p>
-                </div>
-              ))}
             </div>
-            <p className="priceNote">
-              Sidor med inloggning kräver server och databas, så där blir driften lite dyrare. Domänen betalar ni
-              själva, oftast 100–250 kr per år.
-            </p>
-          </section>
-
-          <div className="homeFinal priceReview">
-            <h2 className="h2 homeSectionTitle homeSectionTitleSingle">Osäker på vad ni behöver?</h2>
-            <p className="lede">
-              Jag tittar gratis på er nuvarande hemsida i 15 minuter och säger vad jag skulle förbättra, oavsett om ni
-              anlitar mig eller inte.
-            </p>
-            <div className="row" style={{ marginTop: 14 }}>
-              <Link className="btn" to={pagePath("hemsidorKontakt")}>
-                Boka en gratis genomgång
-              </Link>
-              <Link className="btn btn-home-outline" to={pagePath("hemsidor")}>
-                Så jobbar jag
-              </Link>
-            </div>
-          </div>
-
-          <section className="priceFaq" aria-labelledby="fragor">
-            <h2 id="fragor" className="priceSectionTitle">
-              Vanliga frågor om priserna
-            </h2>
-            <dl className="priceFaqList">
-              {faq.map(([q, a]) => (
-                <div key={q}>
-                  <dt>{q}</dt>
-                  <dd>{a}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          </article>
+          <p className="hwNote">
+            Exemplen är påhittade verksamheter med bilder från Unsplash. Riktiga kunder får sina egna bilder.
+          </p>
         </div>
       </section>
+
+      <section className="hwBlock hwMe" aria-labelledby="drift">
+        <div className="hwInner">
+          <h2 id="drift">Drift och underhåll</h2>
+          <p className="hwIntro">Vill ni slippa tänka på tekniken efter lanseringen? Välj ett driftavtal per månad.</p>
+          <ul className="hwRows">
+            {HOSTING.map((h) => (
+              <li key={h.name}>
+                <h3>
+                  {h.name}, från {formatKr(h.price)}/mån
+                </h3>
+                <p>{h.includes}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="hwNote">
+            Sidor med inloggning kräver server och databas, så där blir driften lite dyrare. Domänen betalar ni själva,
+            oftast 100–250 kr per år.
+          </p>
+        </div>
+      </section>
+
+      <Faq title="Vanliga frågor om priserna" items={faq} />
+
+      <EndCta
+        title="Osäker på vad ni behöver?"
+        text="Jag tittar gratis på er nuvarande hemsida i 15 minuter och säger vad jag skulle förbättra, oavsett om ni anlitar mig eller inte."
+        primaryLabel="Boka en gratis genomgång"
+        secondaryTo={pagePath("hemsidor")}
+        secondaryLabel="Så jobbar jag"
+      />
     </>
   );
 }

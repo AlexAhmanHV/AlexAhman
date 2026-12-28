@@ -5,6 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import "./styles/global.css";
 import "./styles/split.css";
+import "./styles/hemsidor.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
