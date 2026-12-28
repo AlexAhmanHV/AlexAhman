@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../Seo";
 import CaseView from "../components/hemsidor/CaseView";
-import { DEV_CASES, devCasePath, hemsidorCasePath, pagePath } from "../paths";
+import { DEV_CASES, HEMSIDOR_CASES, devCasePath, hemsidorCasePath, pagePath } from "../paths";
 
 import { SITE_URL } from "../routes";
 
@@ -637,6 +637,7 @@ export default function ProjectCase({ lang, slug, track }) {
         title={item.seoTitle}
         description={item.seoDescription}
         siteUrl={SITE_URL}
+        image={HEMSIDOR_CASES.includes(slug) ? `/dela/${slug}.jpg` : undefined}
       />
     </>
   );

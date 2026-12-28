@@ -67,10 +67,11 @@ export default function GuideWebbutik() {
     <GuideArticle
       path={pagePath("hemsidorGuideWebbutik")}
       published="2026-10-19"
+      shareImage="/dela/webbutik.jpg"
       copy={copy}
       sections={sections}
       related={[
-        { to: pagePath("hemsidorGuideKostnad"), label: "Vad kostar en hemsida för ett litet företag?" },
+        { to: pagePath("hemsidorGuideKostnad"), label: "Vad kostar en hemsida i Västervik?" },
         { to: pagePath("hemsidorGuide"), label: "Hemsida för lokala företag: vad den ska innehålla" },
       ]}
       cta={{
