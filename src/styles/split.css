@@ -22,7 +22,7 @@
   overflow:hidden;
   background:var(--split-ink);
   color:var(--split-paper);
-  font-family:"FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
 }
 
 /* Sidans ljusa bakgrund får aldrig synas bakom startsidan (övergång,
@@ -295,12 +295,12 @@ html:has(.splitHome) body{
    aktiva halvan ovan gäller bara när ingen halva expanderar. */
 .splitHome[data-expanding] .splitHalves .splitHalf[data-expanding]{
   flex:1 1 100%;
-  transition-duration:500ms;
+  transition-duration:200ms;
 }
 
 .splitHome[data-expanding] .splitHalves .splitHalf:not([data-expanding]){
   flex:0 1 0%;
-  transition-duration:500ms;
+  transition-duration:200ms;
 }
 
 .splitHome[data-expanding] .splitSeam{
@@ -466,7 +466,7 @@ html:has(.splitHome) body{
   .splitHome .splitHalf{
     flex:1 0 auto;
     min-height:50svh;
-    transition:flex 500ms var(--split-ease), min-height 500ms var(--split-ease);
+    transition:flex 200ms var(--split-ease), min-height 200ms var(--split-ease);
   }
 
   .splitHome .splitHalf[data-track="hemsidor"]{ order:0; }

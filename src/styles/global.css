@@ -1,8 +1,17 @@
-/* Knapparnas typsnitt: Instrument Sans (SIL OFL, se public/fonts/InstrumentSans-OFL.txt), självhostat */
+/* Sajtens sans-typsnitt: Instrument Sans (SIL OFL, se public/fonts/InstrumentSans-OFL.txt), självhostat */
 @font-face{
   font-family:"Instrument Sans";
   src:url("/fonts/instrument-sans-latin.woff2") format("woff2");
   font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+
+/* Serifrubrikerna: EB Garamond (SIL OFL, se public/fonts/EBGaramond-OFL.txt), självhostat */
+@font-face{
+  font-family:"EB Garamond";
+  src:url("/fonts/eb-garamond-latin.woff2") format("woff2");
+  font-weight:400 800;
   font-style:normal;
   font-display:swap;
 }
@@ -27,7 +36,7 @@
 html,body{ height:100%; }
 body{
   margin:0;
-  font-family: "FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family: "Instrument Sans","Helvetica Neue",Arial,sans-serif;
   background:
     linear-gradient(90deg, rgba(18,20,22,0.035) 1px, transparent 1px),
     linear-gradient(180deg, rgba(18,20,22,0.035) 1px, transparent 1px),
@@ -47,7 +56,7 @@ p{ color:var(--muted); line-height:1.7; margin:0; }
 h1,h2,h3{
   margin:0;
   letter-spacing:-0.02em;
-  font-family: "Canela","Garamond",serif;
+  font-family: "EB Garamond","Garamond",serif;
 }
 
 .container{
@@ -554,7 +563,7 @@ h1,h2,h3{
   background:
     linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,247,239,0.98));
   position:relative;
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition: opacity 700ms cubic-bezier(.22,1,.36,1), transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 .projectCard::before{
   content:"";
@@ -856,6 +865,7 @@ h1,h2,h3{
 }
 
 .localNeedsItem{
+  overflow-wrap:anywhere;
   position:relative;
   border:1px solid rgba(18,20,22,0.16);
   border-radius:var(--radius);
@@ -928,7 +938,7 @@ h1,h2,h3{
 }
 .textLink:hover{
   transform:translateX(3px);
-  color:var(--accent);
+  color:var(--accent-ink);
 }
 
 .selectedWorkList{
@@ -1014,7 +1024,7 @@ h1,h2,h3{
 }
 .caseIndex{
   font-family:"SFMono-Regular","Cascadia Code","Consolas",monospace;
-  color:var(--accent);
+  color:var(--accent-ink);
   font-weight:800;
   font-size:14px;
   padding-top:4px;
@@ -1026,7 +1036,7 @@ h1,h2,h3{
   color:var(--muted);
 }
 .selectedCase h3{
-  font-family:"FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   letter-spacing:0;
   font-size: clamp(26px, 4vw, 46px);
   line-height:0.95;
@@ -1063,7 +1073,7 @@ h1,h2,h3{
 }
 .caseScanGrid h2,
 .selectedCase h2{
-  font-family:"FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   letter-spacing:0;
   font-size: clamp(26px, 4vw, 46px);
   line-height:0.95;
@@ -1150,7 +1160,7 @@ h1,h2,h3{
 .toolsBand h2,
 .contactFormEditorial h2,
 .contactFit h2{
-  font-family:"FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   letter-spacing:0;
   margin:0;
 }
@@ -1216,7 +1226,7 @@ h1,h2,h3{
   border-bottom:1px solid var(--border);
 }
 .principleRow h3{
-  font-family:"FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   letter-spacing:0;
   font-size:20px;
   line-height:1.1;
@@ -1353,14 +1363,14 @@ h1,h2,h3{
   border-radius: var(--radius);
   background:#fffaf2;
   padding:20px;
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  transition: opacity 700ms cubic-bezier(.22,1,.36,1), transform 200ms ease, box-shadow 200ms ease;
 }
 .homeProcessItem:hover{
   transform: translateY(-4px);
   box-shadow: 0 16px 28px rgba(14,33,54,0.08);
 }
 .homeProcessItem h3{
-  font-family: "FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family: "Instrument Sans","Helvetica Neue",Arial,sans-serif;
   font-size:16px;
   letter-spacing:0;
   text-transform:uppercase;
@@ -1425,7 +1435,7 @@ h1,h2,h3{
   padding:22px;
   background:
     linear-gradient(140deg, #fff6eb 0%, #f2f8f7 100%);
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  transition: opacity 700ms cubic-bezier(.22,1,.36,1), transform 220ms ease, box-shadow 220ms ease;
 }
 .localSpotlight:hover{
   transform: translateY(-3px);
@@ -1915,7 +1925,7 @@ h1,h2,h3{
 
 .selectedCase:hover .textLink{
   transform:translateX(4px);
-  color:var(--accent);
+  color:var(--accent-ink);
 }
 
 .selectedCase:hover .projectStackChip{
@@ -1993,7 +2003,9 @@ h1,h2,h3{
     justify-content:flex-start;
     overflow-x:auto;
     scrollbar-width:none;
-    font-size:10px;
+    font-size:13px;
+    letter-spacing:0;
+    text-transform:none;
   }
 
   .navLinks::-webkit-scrollbar{
@@ -2113,7 +2125,7 @@ h1,h2,h3{
 
   .badge{
     padding:7px 9px;
-    font-size:10px;
+    font-size:11px;
   }
 
   .selectedCaseHeader{
@@ -2138,7 +2150,7 @@ h1,h2,h3{
 
   .projectStackChip{
     padding:7px 9px;
-    font-size:10px;
+    font-size:11px;
   }
 
   .localSpotlight{
@@ -2156,9 +2168,10 @@ h1,h2,h3{
   --accent:#c8683d;
   --accent-2:#2b8f82;
   --accent-3:#151716;
+  --accent-ink:#a34a22;
   --surface:#fffaf3;
   --surface-2:#efe4d6;
-  --soft:#8a7e70;
+  --soft:#6a5f52;
   --hero-ink:#f8efe4;
   --hero-muted:#bdb0a2;
 }
@@ -2296,17 +2309,12 @@ body::before{
   border-radius:999px;
   border:1px solid rgba(255,250,243,0.32);
   background:rgba(255,250,243,0.08);
-  animation: ambientNode 9s ease-in-out infinite alternate;
+  opacity:0.6;
 }
 
 .heroAmbient span:nth-child(1){ left:18%; top:18%; }
-.heroAmbient span:nth-child(2){ right:22%; top:28%; animation-delay:1.4s; }
-.heroAmbient span:nth-child(3){ right:34%; bottom:18%; animation-delay:2.2s; }
-
-@keyframes ambientNode{
-  from{ transform:translate3d(0, 0, 0) scale(1); opacity:0.38; }
-  to{ transform:translate3d(16px, -10px, 0) scale(1.25); opacity:0.88; }
-}
+.heroAmbient span:nth-child(2){ right:22%; top:28%; }
+.heroAmbient span:nth-child(3){ right:34%; bottom:18%; }
 
 .homeHeroGrid{
   min-height:560px;
@@ -2778,7 +2786,7 @@ body::before{
 
 .workbenchHeadline{
   max-width:13.4ch;
-  font-family:"FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   font-size:clamp(56px, 6.7vw, 104px);
   line-height:0.9;
   text-transform:none;
@@ -2857,13 +2865,6 @@ body::before{
   background:
     linear-gradient(90deg, transparent, rgba(247,241,232,0.08), transparent);
   transform:translateX(-120%);
-  animation: consoleScan 5.5s ease-in-out infinite;
-}
-
-@keyframes consoleScan{
-  0%, 42%{ transform:translateX(-120%); opacity:0; }
-  56%{ opacity:1; }
-  100%{ transform:translateX(120%); opacity:0; }
 }
 
 .systemMap{
@@ -3157,7 +3158,7 @@ body::before{
   --bold-bg:#f2eadb;
   --bold-ink:#101312;
   --bold-cream:#fff8ea;
-  --bold-red:#e1542f;
+  --bold-red:#c4421f;
   --bold-green:#0c6c5f;
   --bold-yellow:#dfcf68;
   --bold-blue:#2d426f;
@@ -3201,7 +3202,7 @@ body{
   height:18px;
   border:0;
   background:var(--bold-red);
-  animation:boldBarSlide 5s ease-in-out infinite alternate;
+  animation:none;
 }
 
 .boldHeroCanvas::after{
@@ -3211,11 +3212,6 @@ body{
     linear-gradient(90deg, transparent 0 73%, rgba(223,207,104,0.36) 73% 73.14%, transparent 73.14% 100%),
     linear-gradient(180deg, transparent 0 33%, rgba(255,248,234,0.16) 33% 33.12%, transparent 33.12% 100%);
   opacity:0.9;
-}
-
-@keyframes boldBarSlide{
-  from{ transform:translateX(0); }
-  to{ transform:translateX(38%); }
 }
 
 .boldHeroCanvas .workbenchTopline{
@@ -3230,7 +3226,7 @@ body{
   left:18px;
   bottom:14px;
   color:rgba(255,248,234,0.08);
-  font-family:"FK Grotesk","Suisse Intl","Avenir Next","Helvetica Neue",sans-serif;
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   font-size:clamp(70px, 13vw, 190px);
   font-weight:900;
   line-height:0.78;
@@ -3268,9 +3264,9 @@ body{
 }
 
 .boldHeroCopy .workbenchHeadline{
-  max-width:8.8em;
+  max-width:9.6em;
   margin-top:18px;
-  font-size:clamp(40px, 4.1vw, 60px);
+  font-size:clamp(40px, 3.95vw, 60px);
   line-height:0.98;
   letter-spacing:-0.012em;
   color:#fff8ea;
@@ -3428,7 +3424,7 @@ body{
 }
 
 .boldSignalPanel .consoleEyebrow{
-  color:#786d5c;
+  color:#665b4b;
 }
 
 .boldSignalPanel .systemMap{
@@ -3457,7 +3453,7 @@ body{
 }
 
 .boldSignalPanel .homeMetaRow dt{
-  color:#786d5c;
+  color:#665b4b;
 }
 
 .boldSignalPanel .homeMetaRow dd{
@@ -3486,7 +3482,7 @@ body{
 .homeWorkSection .homeSectionTitle{
   max-width:16ch;
   font-size:clamp(48px, 7vw, 96px);
-  line-height:0.88;
+  line-height:0.98;
   letter-spacing:-0.03em;
 }
 
@@ -3623,7 +3619,7 @@ body{
 .processWorkbench .homeSectionTitle{
   max-width:11ch;
   font-size:clamp(44px, 6vw, 84px);
-  line-height:0.88;
+  line-height:0.98;
 }
 
 .processWorkbench .homeProcessItemRebuild{
@@ -3653,7 +3649,7 @@ body{
   max-width:13ch;
   white-space:normal;
   font-size:clamp(40px, 6vw, 76px);
-  line-height:0.9;
+  line-height:0.98;
 }
 
 @media (max-width: 1180px){
@@ -3776,7 +3772,7 @@ body{
   }
 
   .boldProofCard h3{
-    font-size:clamp(36px, 12vw, 52px);
+    font-size:clamp(30px, 10vw, 52px);
   }
 
   .processWorkbench .homeProcessItemRebuild:nth-child(2),
@@ -4073,6 +4069,18 @@ body{
   color:#51483f;
 }
 
+.localWebsiteHeroPanel .btn:not(.btn-home-outline){
+  background:#101312;
+  border-color:#101312;
+  color:#fff8ea;
+}
+
+.localWebsiteHeroPanel .btn.btn-home-outline{
+  background:transparent;
+  border-color:#101312;
+  color:#101312;
+}
+
 .localWebsiteHeroPanel .card{
   border:1px solid rgba(16,19,18,0.14);
   border-radius:0;
@@ -4099,7 +4107,7 @@ body{
 /* Fem menyval + språkflagga ska rymmas utan sidledsscroll på 375 px breda telefoner. */
 @media (max-width: 420px){
   .navLinks{ gap:0; }
-  .navLink{ padding:9px 4px; }
+  .navLink{ padding:12px 5px; }
   .langToggle{ padding:6px 2px; }
 }
 
@@ -4161,6 +4169,7 @@ body{
   margin-top:10px;
   font-size:clamp(34px, 4.2vw, 56px);
   line-height:1.06;
+  text-wrap:balance;
   letter-spacing:-0.01em;
   text-transform:none;
 }
@@ -4306,6 +4315,7 @@ body{
   .exploreButton,
   .localCtaButton{
     white-space:normal;
+    overflow-wrap:anywhere;
     text-align:center;
     justify-content:center;
   }
@@ -4325,7 +4335,7 @@ body{
 }
 
 @media (max-width: 370px){
-  .navLink{ padding:9px 3px; }
+  .navLink{ padding:12px 3px; }
 }
 
 .footerLinks{
@@ -4394,9 +4404,9 @@ body{
 }
 
 .guideSummaryNum{
-  font-family:"Canela","Garamond",serif;
+  font-family:"EB Garamond","Garamond",serif;
   font-weight:700;
-  color:var(--accent);
+  color:var(--accent-ink);
 }
 
 .guideSummaryLinks{
@@ -4420,7 +4430,7 @@ body{
 
 .guideNum{
   flex:none;
-  font-family:"Canela","Garamond",serif;
+  font-family:"EB Garamond","Garamond",serif;
   font-size:clamp(34px, 4.5vw, 48px);
   font-weight:700;
   line-height:1;
@@ -4459,7 +4469,7 @@ body{
   font-weight:700;
   letter-spacing:0.12em;
   text-transform:uppercase;
-  color:var(--accent);
+  color:var(--accent-ink);
 }
 
 /* Short items in a section: hairline rows instead of boxes. */
@@ -4484,9 +4494,9 @@ body{
 }
 
 .guideLinesNum{
-  font-family:"Canela","Garamond",serif;
+  font-family:"EB Garamond","Garamond",serif;
   font-weight:700;
-  color:var(--accent);
+  color:var(--accent-ink);
 }
 
 .guideLines dt{
@@ -4694,7 +4704,7 @@ body{
   left:24px;
   padding:4px 12px;
   border-radius:999px;
-  background:var(--accent);
+  background:var(--accent-ink);
   color:#fff;
   font-size:12px;
   font-weight:800;
@@ -4703,7 +4713,7 @@ body{
 }
 
 .priceName{
-  font-family:"Canela","Garamond",serif;
+  font-family:"EB Garamond","Garamond",serif;
   font-size:28px;
   line-height:1.1;
 }
@@ -4720,7 +4730,7 @@ body{
 
 .priceAmount{
   margin-top:22px;
-  font-family:"Canela","Garamond",serif;
+  font-family:"EB Garamond","Garamond",serif;
   font-size:clamp(34px, 3.4vw, 42px);
   font-weight:700;
   line-height:1;
@@ -4799,8 +4809,8 @@ body{
 }
 
 .priceCard.isFeatured .priceCta{
-  background:var(--accent);
-  border-color:var(--accent);
+  background:var(--accent-ink);
+  border-color:var(--accent-ink);
   color:#fff;
 }
 
@@ -4826,7 +4836,7 @@ body{
 }
 
 .priceSectionTitle{
-  font-family:"Canela","Garamond",serif;
+  font-family:"EB Garamond","Garamond",serif;
   font-size:clamp(24px, 3vw, 32px);
   line-height:1.15;
 }
@@ -4861,7 +4871,7 @@ body{
 .priceHostingName span{
   margin-left:8px;
   font-weight:600;
-  color:var(--accent);
+  color:var(--accent-ink);
 }
 
 .priceHostingItem p + p{
@@ -4925,8 +4935,9 @@ body{
 
 .priceTeaserList li{
   display:flex;
+  flex-wrap:wrap;
   justify-content:space-between;
-  gap:16px;
+  gap:0 16px;
   padding:8px 0;
   border-bottom:1px solid var(--border);
 }
@@ -4951,6 +4962,10 @@ body{
   .priceGrid{
     gap:28px;
   }
+  .priceTeaser .btn{
+    white-space:normal;
+    text-align:center;
+  }
 }
 
 /* Länk till det andra spåret i menyn: dämpad, ingen indikator */
@@ -4958,7 +4973,7 @@ body{
   position:relative;
   z-index:1;
   padding:10px 14px;
-  font-size:0.85em;
+  font-size:11px;
   color:#bdb0a2;
   transition: color 180ms ease;
 }
@@ -4985,6 +5000,7 @@ body{
   .navCross{
     order:2;
     flex-basis:100%;
+    font-size:12px;
     padding:6px 8px;
     text-align:left;
   }
