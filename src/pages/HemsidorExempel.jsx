@@ -37,6 +37,7 @@ export default function HemsidorExempel() {
         title="Exempel på hemsidor | Alexander Åhman"
         description="Hemsidor jag byggt för företag och föreningar i Västerviks kommun, och exempelsajter för varje paket: hantverkare, café, förening med adminläge och webbutik."
         siteUrl={SITE_URL}
+        image="/dela/hemsidor.jpg"
       />
 
       <PageHero

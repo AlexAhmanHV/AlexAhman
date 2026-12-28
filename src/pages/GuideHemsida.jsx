@@ -228,7 +228,7 @@ export default function GuideHemsida() {
       sections={sections}
       relatedTitle="Fler guider"
       related={[
-        { to: pagePath("hemsidorGuideKostnad"), label: "Vad kostar en hemsida för ett litet företag?" },
+        { to: pagePath("hemsidorGuideKostnad"), label: "Vad kostar en hemsida i Västervik?" },
         { to: pagePath("hemsidorGuideWebbutik"), label: "Webbutik för en lokal butik: vad behövs?" },
       ]}
       cta={{

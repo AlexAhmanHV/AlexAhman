@@ -12,7 +12,7 @@ import { hemsidorCasePath, pagePath } from "../paths";
 const copy = {
   title: "Hemsida i Västervik för företag som vill synas bättre",
   lede:
-    "Jag bygger hemsidor som är snabba, tydliga och lätta att uppdatera. Du pratar direkt med mig, från första samtalet till att sidan är ute.",
+    "Ett personligt alternativ till en webbyrå. Jag bygger hemsidor som är snabba, tydliga och lätta att uppdatera, och du pratar direkt med mig hela vägen.",
   examplesTitle: "Hemsidor jag byggt i Västerviks kommun",
   offerTitle: "Det här får du",
   offer: [
@@ -47,6 +47,10 @@ const copy = {
   ],
   faqTitle: "Vanliga frågor om hemsida i Västervik",
   faq: [
+    [
+      "Är du en webbyrå?",
+      "Nej, jag är en egen företagare i Västervik. På en webbyrå är det ofta flera personer inblandade, och det kan passa bra för stora projekt. Hos mig är det samma person som planerar, bygger och svarar när du hör av dig, till ett fast pris.",
+    ],
     [
       "Kan du hjälpa både med ny hemsida och vidareutveckling?",
       "Ja. Jag kan både bygga en ny hemsida från grunden och hjälpa dig förbättra en befintlig webbplats i Västervik, till exempel med struktur, innehåll, prestanda eller teknisk SEO.",
@@ -121,9 +125,10 @@ export default function HemsidaVastervik() {
         lang="sv"
         pathname={pagePath("hemsidor")}
         title="Hemsida Västervik | Webbutveckling och hemsidor | Alexander Åhman"
-        description="Behöver du hjälp med hemsida i Västervik? Jag bygger snabba, moderna och sökmotorvänliga hemsidor för företag i Västervik med fokus på kvalitet, prestanda och enkel förvaltning."
+        description="Behöver du en hemsida i Västervik? Ett personligt alternativ till en webbyrå: snabba hemsidor till fast pris för företag och föreningar."
         siteUrl={SITE_URL}
         svOnly
+        image="/dela/hemsidor.jpg"
       />
 
       <section className="hwHero">
@@ -246,7 +251,12 @@ export default function HemsidaVastervik() {
           <Link className="hwBtn isDark" to={pagePath("hemsidorPriser")}>
             Se paket och priser
           </Link>
-          <p className="hwPriceNote">Ingen moms tillkommer. Drift och underhåll väljer ni till om ni vill.</p>
+          <p className="hwPriceNote">
+            Ingen moms tillkommer. Drift och underhåll väljer ni till om ni vill.{" "}
+            <Link className="hwLink" to={pagePath("hemsidorGuideKostnad")}>
+              Läs vad en hemsida kostar i Västervik
+            </Link>
+          </p>
         </div>
       </section>
 

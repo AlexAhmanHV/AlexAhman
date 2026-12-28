@@ -72,6 +72,7 @@ export default function Priser() {
         description={`Hemsida för företag och föreningar i Västervik från ${formatKr(PACKAGES[0].price)}. Tre paket med fast pris, ingen moms tillkommer. Drift och underhåll från ${formatKr(HOSTING[0].price)}/mån.`}
         siteUrl={SITE_URL}
         svOnly
+        image="/dela/priser.jpg"
       />
 
       <PageHero

@@ -164,6 +164,7 @@ export default function SplitHome({ lang }) {
         title={t.title}
         description={t.description}
         siteUrl={SITE_URL}
+        image={lang === "en" ? undefined : "/dela/start.jpg"}
       />
 
       <h1 className="srOnly">{t.title}</h1>

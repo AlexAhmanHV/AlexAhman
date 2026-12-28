@@ -7,12 +7,12 @@ const [drift, omsorg] = HOSTING;
 
 const copy = {
   kicker: "Guide",
-  title: "Vad kostar en hemsida för ett litet företag?",
-  byline: "Alexander Åhman, webbutvecklare i Västervik · Oktober 2026",
+  title: "Vad kostar en hemsida i Västervik?",
+  byline: "Alexander Åhman, webbutvecklare i Västervik · Uppdaterad december 2026",
   lede:
-    "Priset på en hemsida varierar mycket, och det är svårt att jämföra offerter. Här går jag igenom vad som styr priset, vilka löpande kostnader som tillkommer och vad du bör fråga efter innan du bestämmer dig.",
-  seoTitle: "Vad kostar en hemsida för ett litet företag? | Alexander Åhman",
-  seoDescription: `Vad en hemsida för ett litet företag kostar, vad som styr priset och vilka löpande kostnader som tillkommer. Fasta paket från ${formatKr(start.price)} i Västervik.`,
+    "Priset på en hemsida för ett litet företag varierar mycket, och det är svårt att jämföra offerter. Här går jag igenom vad som styr priset, vilka löpande kostnader som tillkommer och vad du bör fråga efter innan du bestämmer dig.",
+  seoTitle: "Vad kostar en hemsida i Västervik? | Alexander Åhman",
+  seoDescription: `Så mycket kostar en hemsida för ett litet företag i Västervik: fasta priser från ${formatKr(start.price)}, vad som styr priset och vilka löpande kostnader som tillkommer.`,
 };
 
 const sections = [
@@ -20,9 +20,19 @@ const sections = [
     id: "kortsvaret",
     title: "Kortsvaret",
     paras: [
-      "En enkel hemsida för ett litet företag kostar oftast några tusenlappar upp till ett par tiotusen kronor om du anlitar en frilansare, och mer om du går via en byrå. Det som avgör är hur mycket innehåll och hur många funktioner sidan ska ha, inte hur den ser ut.",
-      `Mina egna paket är ett exempel på hur det kan se ut: ${start.name} från ${formatKr(start.price)}, ${foretag.name} från ${formatKr(foretag.price)} och ${admin.name} från ${formatKr(admin.price)}. Priset är fast och ingen moms tillkommer.`,
+      "En enkel hemsida för ett litet företag kostar oftast några tusenlappar upp till ett par tiotusen kronor om du anlitar en frilansare, och mer om du går via en webbyrå. Det som avgör är hur mycket innehåll och hur många funktioner sidan ska ha, inte hur den ser ut.",
+      `Hos mig i Västervik kostar en hemsida från ${formatKr(start.price)}. Priset är fast och ingen moms tillkommer.`,
     ],
+  },
+  {
+    id: "priser-i-vastervik",
+    title: "Mina priser i Västervik",
+    paras: ["Så här ser mina egna paket för företag och föreningar i Västervik ut:"],
+    points: [start, foretag, admin].map((p) => [
+      `${p.name}, från ${formatKr(p.price)}`,
+      `${p.fit} ${p.includes[0]}. Leverans ${p.delivery}.`,
+    ]),
+    after: "Vi kan träffas på plats i kommunen eller ta allt digitalt, och du får ett fast pris innan jag börjar.",
   },
   {
     id: "vad-styr-priset",
@@ -74,6 +84,8 @@ export default function GuideKostnad() {
     <GuideArticle
       path={pagePath("hemsidorGuideKostnad")}
       published="2026-10-19"
+      modified="2026-12-28"
+      shareImage="/dela/priser.jpg"
       copy={copy}
       sections={sections}
       related={[

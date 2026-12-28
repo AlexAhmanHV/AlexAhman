@@ -174,6 +174,7 @@ export default function Contact({ lang, track }) {
       title={seoTitle}
       description={seoDescription}
       siteUrl={SITE_URL}
+      image={isHemsidor ? "/dela/hemsidor.jpg" : undefined}
     />
   );
 
