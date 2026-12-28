@@ -2,13 +2,25 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../Seo";
 import { SITE_URL } from "../routes";
-import { pagePath } from "../paths";
+import EndCta from "./hemsidor/EndCta";
+import PageHero from "./hemsidor/PageHero";
 
-// Enkel artikelmall för guiderna under /hemsidor/guide/. Samma klasser som
-// huvudguiden, men utan bild och checklista.
-const num = (i) => String(i + 1).padStart(2, "0");
-
-export default function GuideArticle({ path, published, modified, copy, sections, related, cta }) {
+// Artikelmall för guiderna under /hemsidor/guide. Huvudguiden lägger till bild,
+// kortversion och egna avsnitt (children) före "Läs också".
+export default function GuideArticle({
+  path,
+  published,
+  modified,
+  copy,
+  image,
+  shareImage,
+  summary,
+  sections,
+  children,
+  relatedTitle = "Läs också",
+  related,
+  cta,
+}) {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -17,6 +29,7 @@ export default function GuideArticle({ path, published, modified, copy, sections
     inLanguage: "sv",
     datePublished: published,
     dateModified: modified ?? published,
+    ...(shareImage ? { image: `${SITE_URL}${shareImage}` } : {}),
     mainEntityOfPage: `${SITE_URL}${path}`,
     author: { "@type": "Person", name: "Alexander Åhman", url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#business` },
@@ -35,38 +48,33 @@ export default function GuideArticle({ path, published, modified, copy, sections
         description={copy.seoDescription}
         siteUrl={SITE_URL}
         svOnly
+        image={shareImage}
         type="article"
       />
 
-      <article className="section fadeUp guideArticle" style={{ borderTop: "none" }}>
-        <div className="container">
-          <div className="guideColumn">
-            <header className="guideHero">
-              <div className="guideHeroText">
-                <div className="kicker">{copy.kicker}</div>
-                <h1 className="h2 guideTitle">{copy.title}</h1>
-                <p className="guideByline">{copy.byline}</p>
-                <p className="lede">{copy.lede}</p>
-              </div>
-            </header>
+      <article>
+        <PageHero title={copy.title} lede={copy.lede} note={copy.byline} image={image} />
 
-            {sections.map((s, i) => (
-              <section className="guideSection" id={s.id} key={s.id}>
-                <div className="guideSectionHead">
-                  <span className="guideNum" aria-hidden="true">
-                    {num(i)}
-                  </span>
-                  <h2>{s.title}</h2>
-                </div>
-                <div className="guideSectionIntro">
-                  <div className="guideSectionText">
-                    {s.paras.map((p) => (
-                      <p key={p}>{p}</p>
+        {summary}
+
+        <div className="hwInner hwGuide">
+          {sections.map((s) => (
+            <section className="hwGuideSection" id={s.id} key={s.id}>
+              <h2>{s.title}</h2>
+              <div>
+                {s.rule ? <p className="hwRule">{s.rule.text}</p> : null}
+                {s.paras.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {s.list ? (
+                  <ul className="hwPlain">
+                    {s.list.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
+                ) : null}
                 {s.points ? (
-                  <dl className={`guideLines guideLinesWide guideLinesCols${Math.min(s.points.length, 3)}`}>
+                  <dl className="hwPoints">
                     {s.points.map(([term, text]) => (
                       <div key={term}>
                         <dt>{term}</dt>
@@ -75,52 +83,34 @@ export default function GuideArticle({ path, published, modified, copy, sections
                     ))}
                   </dl>
                 ) : null}
-                {s.after ? (
-                  <p className="guideAfter">
-                    {s.after}
-                    {s.afterLink ? (
-                      <>
-                        {" "}
-                        <a className="textLink" href={s.afterLink.href}>
-                          {s.afterLink.label}
-                        </a>
-                      </>
-                    ) : null}
-                  </p>
+                {s.after ? <p>{s.after}</p> : null}
+                {s.afterLink ? (
+                  <a className="hwLink" href={s.afterLink.href}>
+                    {s.afterLink.label}
+                  </a>
                 ) : null}
-              </section>
-            ))}
-
-            {related?.length ? (
-              <section className="guideSection">
-                <h2>Läs också</h2>
-                <ul className="guideRelated">
-                  {related.map((r) => (
-                    <li key={r.to}>
-                      <Link className="textLink" to={r.to}>
-                        {r.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-
-            <div className="homeFinal" style={{ marginTop: 36 }}>
-              <h2 className="h2 homeSectionTitle homeSectionTitleSingle">{cta.title}</h2>
-              <p className="lede">{cta.text}</p>
-              <div className="row" style={{ marginTop: 14 }}>
-                <Link className="btn" to={pagePath("hemsidorKontakt")}>
-                  Ta kontakt
-                </Link>
-                <Link className="btn btn-home-outline" to={cta.secondaryTo}>
-                  {cta.secondaryLabel}
-                </Link>
               </div>
-            </div>
-          </div>
+            </section>
+          ))}
+
+          {children}
+
+          <section className="hwGuideSection">
+            <h2>{relatedTitle}</h2>
+            <ul className="hwPlain">
+              {related.map((r) => (
+                <li key={r.to}>
+                  <Link className="hwLink" to={r.to}>
+                    {r.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </article>
+
+      <EndCta {...cta} />
     </>
   );
 }

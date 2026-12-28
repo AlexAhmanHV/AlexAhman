@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { vitePrerenderPlugin } from "vite-prerender-plugin";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { ROUTES, SITE_URL } from "./src/routes.js";
 import { DEV_CASES, HEMSIDOR_CASES, hemsidorCasePath } from "./src/paths.js";
@@ -29,6 +30,27 @@ function sitemapPlugin() {
   };
 }
 
+// Exempelsajterna i public/exempel är färdiga statiska sajter. Render öppnar
+// mappens index.html själv, men det gör inte Vites utvecklingsserver.
+function demoSitesPlugin() {
+  return {
+    name: "demo-sites",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const [path, query] = req.url.split("?");
+        if (path.startsWith("/exempel/")) {
+          const index = `${path.replace(/\/$/, "")}/index.html`;
+          if (existsSync(resolve(__dirname, `public${index}`))) {
+            req.url = query ? `${index}?${query}` : index;
+          }
+        }
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
@@ -38,5 +60,6 @@ export default defineConfig({
       additionalPrerenderRoutes: ROUTES,
     }),
     sitemapPlugin(),
+    demoSitesPlugin(),
   ],
 });

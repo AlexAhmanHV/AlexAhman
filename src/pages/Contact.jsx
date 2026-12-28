@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Seo from "../Seo";
+import ContactView from "../components/hemsidor/ContactView";
 import { BUSINESS } from "../business";
 import { pagePath } from "../paths";
 
@@ -166,15 +167,35 @@ export default function Contact({ lang, track }) {
     }
   }
 
+  const seo = (
+    <Seo
+      lang={lang === "en" ? "en" : "sv"}
+      pathname={pathname}
+      title={seoTitle}
+      description={seoDescription}
+      siteUrl={SITE_URL}
+    />
+  );
+
+  if (isHemsidor) {
+    return (
+      <>
+        {seo}
+        <ContactView
+          t={t}
+          bookingUrl={BOOKING_URL}
+          formAction={formAction}
+          status={status}
+          isSubmitting={isSubmitting}
+          onSubmit={handleSubmit}
+        />
+      </>
+    );
+  }
+
   return (
     <>
-      <Seo
-        lang={lang === "en" ? "en" : "sv"}
-        pathname={pathname}
-        title={seoTitle}
-        description={seoDescription}
-        siteUrl={SITE_URL}
-      />
+      {seo}
 
       <section className="section fadeUp pageEditorial" style={{ borderTop: "none" }}>
         <div className="container">
@@ -272,7 +293,7 @@ export default function Contact({ lang, track }) {
 
             <form className="card contactFormCard contactFormEditorial" action={formAction} method="POST" onSubmit={handleSubmit}>
               <h2>{t.formTitle}</h2>
-              <input type="hidden" name="spår" value={isHemsidor ? "hemsidor" : "systemutveckling"} />
+              <input type="hidden" name="spår" value="systemutveckling" />
               <p style={{ marginTop: 8, marginBottom: 16 }}>{t.formLead}</p>
 
               <div className={`inputGroup${focusedField === "name" ? " isFocused" : ""}`}>
@@ -337,31 +358,17 @@ export default function Contact({ lang, track }) {
 
           <div className="relatedStrip">
             <p>{t.relatedLabel}</p>
-            {isHemsidor ? (
-              <div className="row">
-                <Link className="textLink" to={pagePath("hemsidorPriser")}>
-                  Priser
-                </Link>
-                <Link className="textLink" to={pagePath("hemsidorExempel")}>
-                  Exempel
-                </Link>
-                <Link className="textLink" to={pagePath("hemsidorGuide")}>
-                  Guide
-                </Link>
-              </div>
-            ) : (
-              <div className="row">
-                <Link className="textLink" to={pagePath("devProjekt", lang)}>
-                  {lang === "en" ? "Projects" : "Projekt"}
-                </Link>
-                <Link className="textLink" to={pagePath("dev", lang)}>
-                  {lang === "en" ? "Services" : "Tjänster"}
-                </Link>
-                <Link className="textLink" to={pagePath("devOm", lang)}>
-                  {lang === "en" ? "About" : "Om mig"}
-                </Link>
-              </div>
-            )}
+            <div className="row">
+              <Link className="textLink" to={pagePath("devProjekt", lang)}>
+                {lang === "en" ? "Projects" : "Projekt"}
+              </Link>
+              <Link className="textLink" to={pagePath("dev", lang)}>
+                {lang === "en" ? "Services" : "Tjänster"}
+              </Link>
+              <Link className="textLink" to={pagePath("devOm", lang)}>
+                {lang === "en" ? "About" : "Om mig"}
+              </Link>
+            </div>
           </div>
         </div>
       </section>

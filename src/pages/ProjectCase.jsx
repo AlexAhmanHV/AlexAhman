@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../Seo";
+import CaseView from "../components/hemsidor/CaseView";
 import { DEV_CASES, devCasePath, hemsidorCasePath, pagePath } from "../paths";
 
 import { SITE_URL } from "../routes";
@@ -228,7 +230,7 @@ const cases = {
       screenshots: [
         { src: "/projects/lordagsgolf/home.png", alt: "Startsida med hero och genvägar till säsong och spelare" },
         { src: "/projects/lordagsgolf/season-results.png", alt: "Säsongsvy med senaste rundan och topplistor" },
-        { src: "/projects/lordagsgolf/players.png", alt: "Spelarkatalog med alla profiler" },
+        { src: "/projects/lordagsgolf/sand-valley.png", alt: "Resesida för Sand Valley 2026 med bilder och flikar för spelschema och resultat" },
       ],
     },
     en: {
@@ -259,7 +261,7 @@ const cases = {
       screenshots: [
         { src: "/projects/lordagsgolf/home.png", alt: "Home page with hero and shortcuts to season and players" },
         { src: "/projects/lordagsgolf/season-results.png", alt: "Season view with the latest round and leaderboards" },
-        { src: "/projects/lordagsgolf/players.png", alt: "Player directory with all profiles" },
+        { src: "/projects/lordagsgolf/sand-valley.png", alt: "Trip page for Sand Valley 2026 with photos and tabs for schedule and results" },
       ],
     },
   },
@@ -472,9 +474,9 @@ const cases = {
       meta: "Next.js / statisk export / lokal SEO",
       seoTitle: "Bröd & Deli case | Hemsida för bageri i Västervik | Alexander Åhman",
       seoDescription:
-        "Case om hemsidan för Guldkringlans Bröd & Deli på Allén i Västervik: sortiment i bilder, öppettider, karta och lokal SEO, byggd som en snabb statisk Next.js-sajt.",
+        "Case om hemsidan för Mia’s Bröd & Deli på Allén i Västervik: sortiment i bilder, öppettider, karta och lokal SEO, byggd som en snabb statisk Next.js-sajt.",
       lede:
-        "Guldkringlans Bröd & Deli är ett bageri och deli på Allén 68 i Västervik. Hemsidan visar sortimentet, öppettiderna och vägen dit, och är byggd för att hittas när någon i Västervik söker efter bageri, smörgåstårta eller lunch.",
+        "Mia’s Bröd & Deli är ett bageri och deli på Allén 68 i Västervik. Hemsidan visar sortimentet, öppettiderna och vägen dit, och är byggd för att hittas när någon i Västervik söker efter bageri, smörgåstårta eller lunch.",
       problem:
         "Ett lokalt bageri behöver att kunderna snabbt hittar öppettider, adress och vad som finns att köpa, oftast i mobilen och ofta strax innan de ska handla. Utan en egen tydlig hemsida hamnar den informationen utspridd eller inaktuell.",
       solution:
@@ -491,7 +493,7 @@ const cases = {
       href: "https://brodochdeli.se/",
       linkText: "Besök brodochdeli.se",
       screenshots: [
-        { src: "/projects/brod-och-deli/home.png", alt: "Startsida för Guldkringlans Bröd & Deli i Västervik" },
+        { src: "/projects/brod-och-deli/home.png", alt: "Startsida för Mia’s Bröd & Deli i Västervik" },
         { src: "/projects/brod-och-deli/sortiment.png", alt: "Sortimentet i åtta kategorier med bilder" },
         { src: "/projects/brod-och-deli/kontakt.png", alt: "Kontaktsida med öppettider, adress och karta" },
       ],
@@ -502,9 +504,9 @@ const cases = {
       meta: "Next.js / static export / local SEO",
       seoTitle: "Bröd & Deli case | Website for a bakery in Västervik | Alexander Ahman",
       seoDescription:
-        "Case study for the website of Guldkringlans Bröd & Deli in Västervik: the product range in photos, opening hours, a map, and local SEO, built as a fast static Next.js site.",
+        "Case study for the website of Mia’s Bröd & Deli in Västervik: the product range in photos, opening hours, a map, and local SEO, built as a fast static Next.js site.",
       lede:
-        "Guldkringlans Bröd & Deli is a bakery and deli on Allén 68 in Västervik. The website shows the range, the opening hours, and how to get there, and is built to be found when someone in Västervik searches for a bakery, sandwich cake, or lunch.",
+        "Mia’s Bröd & Deli is a bakery and deli on Allén 68 in Västervik. The website shows the range, the opening hours, and how to get there, and is built to be found when someone in Västervik searches for a bakery, sandwich cake, or lunch.",
       problem:
         "A local bakery needs customers to quickly find opening hours, the address, and what is for sale, usually on a phone and often right before they head out. Without a clear website of its own, that information ends up scattered or out of date.",
       solution:
@@ -521,7 +523,7 @@ const cases = {
       href: "https://brodochdeli.se/",
       linkText: "Visit brodochdeli.se",
       screenshots: [
-        { src: "/projects/brod-och-deli/home.png", alt: "Home page for Guldkringlans Bröd & Deli in Västervik" },
+        { src: "/projects/brod-och-deli/home.png", alt: "Home page for Mia’s Bröd & Deli in Västervik" },
         { src: "/projects/brod-och-deli/sortiment.png", alt: "The range in eight categories with photos" },
         { src: "/projects/brod-och-deli/kontakt.png", alt: "Contact page with opening hours, address, and map" },
       ],
@@ -623,7 +625,7 @@ export default function ProjectCase({ lang, slug, track }) {
     about: item.stack,
   };
 
-  return (
+  const meta = (
     <>
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -636,6 +638,48 @@ export default function ProjectCase({ lang, slug, track }) {
         description={item.seoDescription}
         siteUrl={SITE_URL}
       />
+    </>
+  );
+
+  // I body: <main> har en transform (sidövergången), och då följer position:fixed
+  // main i stället för fönstret.
+  const lightbox = lightboxShot && createPortal(
+    <div
+      className="caseLightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={lightboxShot.alt}
+      onClick={() => setLightboxShot(null)}
+    >
+      <button
+        type="button"
+        className="caseLightboxClose"
+        onClick={() => setLightboxShot(null)}
+        aria-label={lang === "en" ? "Close" : "Stäng"}
+      >
+        ×
+      </button>
+      <img
+        src={lightboxShot.src}
+        alt={lightboxShot.alt}
+        onClick={(e) => e.stopPropagation()}
+      />
+    </div>,
+    document.body
+  );
+
+  if (isHemsidor) {
+    return (
+      <>
+        {meta}
+        <CaseView item={item} slug={slug} onOpenShot={setLightboxShot} lightbox={lightbox} />
+      </>
+    );
+  }
+
+  return (
+    <>
+      {meta}
 
       <section className="section fadeUp pageEditorial" style={{ borderTop: "none" }}>
         <div className="container">
@@ -695,29 +739,7 @@ export default function ProjectCase({ lang, slug, track }) {
             </div>
           )}
 
-          {lightboxShot && (
-            <div
-              className="caseLightbox"
-              role="dialog"
-              aria-modal="true"
-              aria-label={lightboxShot.alt}
-              onClick={() => setLightboxShot(null)}
-            >
-              <button
-                type="button"
-                className="caseLightboxClose"
-                onClick={() => setLightboxShot(null)}
-                aria-label={lang === "en" ? "Close" : "Stäng"}
-              >
-                ×
-              </button>
-              <img
-                src={lightboxShot.src}
-                alt={lightboxShot.alt}
-                onClick={(e) => e.stopPropagation()}
-              />
-            </div>
-          )}
+          {lightbox}
 
           <div className="relatedStrip">
             <p>{lang === "en" ? "Next" : "Nästa"}</p>
@@ -730,16 +752,10 @@ export default function ProjectCase({ lang, slug, track }) {
                   {item.secondaryLinkText}
                 </a>
               )}
-              {isHemsidor ? (
-                <Link className="textLink" to={pagePath("hemsidorExempel")}>
-                  Alla exempel
-                </Link>
-              ) : (
-                <Link className="textLink" to={pagePath("devProjekt", lang)}>
-                  {lang === "en" ? "All projects" : "Alla projekt"}
-                </Link>
-              )}
-              <Link className="textLink" to={pagePath(isHemsidor ? "hemsidorKontakt" : "devKontakt", lang)}>
+              <Link className="textLink" to={pagePath("devProjekt", lang)}>
+                {lang === "en" ? "All projects" : "Alla projekt"}
+              </Link>
+              <Link className="textLink" to={pagePath("devKontakt", lang)}>
                 {lang === "en" ? "Contact" : "Kontakt"}
               </Link>
             </div>

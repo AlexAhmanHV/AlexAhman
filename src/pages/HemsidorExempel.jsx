@@ -1,13 +1,32 @@
 import { Link } from "react-router-dom";
 import Seo from "../Seo";
-import CaseCards from "../components/CaseCards";
-import { PROJECT_CARDS } from "../projectCards";
+import EndCta from "../components/hemsidor/EndCta";
+import PageHero from "../components/hemsidor/PageHero";
+import { HEMSIDOR_EXAMPLES } from "../hemsidorExamples";
 import { PACKAGES } from "../packages";
-import { HEMSIDOR_CASES, hemsidorCasePath, pagePath } from "../paths";
+import { PROJECT_CARDS } from "../projectCards";
+import { hemsidorCasePath, pagePath } from "../paths";
 
 import { SITE_URL } from "../routes";
 
-const items = PROJECT_CARDS.sv.filter((item) => HEMSIDOR_CASES.includes(item.slug));
+const problemFor = (slug) => PROJECT_CARDS.sv.find((card) => card.slug === slug).problem;
+
+const DEMO_IMAGES = {
+  start: "/split/snickare-desktop.webp",
+  foretag: "/split/cafe-desktop.webp",
+  admin: "/split/forening-desktop.webp",
+};
+
+const demos = [
+  ...PACKAGES.map((p) => ({ name: p.name, text: p.fit, ...p.demo, image: DEMO_IMAGES[p.id] })),
+  {
+    name: "Webbutik",
+    text: "För butiken som vill sälja på nätet: varianter, lager, kassa och admin.",
+    label: "Se exempel: Tidvatten Golf",
+    href: "/exempel/golfbutik/",
+    image: "/split/golfbutik-desktop.webp",
+  },
+];
 
 export default function HemsidorExempel() {
   return (
@@ -20,55 +39,75 @@ export default function HemsidorExempel() {
         siteUrl={SITE_URL}
       />
 
-      <section className="section fadeUp pageEditorial" style={{ borderTop: "none" }}>
-        <div className="container">
-          <div className="kicker">Exempel</div>
-          <h1 className="h2 pageTitle" style={{ marginTop: 10 }}>
-            Hemsidor jag byggt i Västerviks kommun
-          </h1>
-          <p className="lede">
-            Riktiga hemsidor för lokala kunder, och exempelsajter som visar vad du får i varje paket.
-          </p>
+      <PageHero
+        title="Hemsidor jag byggt i Västerviks kommun"
+        lede="Riktiga hemsidor för lokala kunder, och exempelsajter som visar vad du får i varje paket."
+      />
 
-          <CaseCards lang="sv" items={items} caseHref={hemsidorCasePath} />
-
-          <h2 className="h2 homeSectionTitle homeSectionTitleSingle" style={{ marginTop: 36 }}>
-            Exempelsajter för paketen
-          </h2>
-          <div className="grid cols-2" style={{ marginTop: 18 }}>
-            {PACKAGES.map((p) => (
-              <div className="card" key={p.id}>
-                <h3 style={{ fontSize: 18, fontWeight: 700 }}>{p.name}</h3>
-                <p style={{ marginTop: 10 }}>{p.fit}</p>
-                <a className="textLink" href={p.demo.href} style={{ marginTop: 14 }}>
-                  {p.demo.label}
-                </a>
+      {HEMSIDOR_EXAMPLES.map((example) => (
+        <article className={`hwWork hwWorkWide ${example.band}`} key={example.slug}>
+          <div className="hwInner">
+            <Link className="hwWorkShot" to={hemsidorCasePath(example.slug)} tabIndex={-1}>
+              <img src={example.home.src} alt={example.home.alt} width="1280" height="900" />
+            </Link>
+            <div className="hwWorkText">
+              <h2>{example.title}</h2>
+              <div>
+                <p>{problemFor(example.slug)}</p>
+                <p>{example.text}</p>
+                <div className="hwWorkLinks">
+                  <Link
+                    className="hwLink"
+                    to={hemsidorCasePath(example.slug)}
+                    aria-label={`Läs caset om ${example.title}`}
+                  >
+                    Läs caset
+                  </Link>
+                  <a
+                    className="hwLink"
+                    href={example.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Besök sajten ${example.title}`}
+                  >
+                    Besök sajten
+                  </a>
+                </div>
               </div>
-            ))}
-            <div className="card">
-              <h3 style={{ fontSize: 18, fontWeight: 700 }}>Webbutik</h3>
-              <p style={{ marginTop: 10 }}>För butiken som vill sälja på nätet: varianter, lager, kassa och admin.</p>
-              <a className="textLink" href="/exempel/golfbutik/" style={{ marginTop: 14 }}>
-                Se exempel: Tidvatten Golf
-              </a>
             </div>
           </div>
-          <p className="priceNote">Exemplen är påhittade verksamheter med bilder från Unsplash. Riktiga kunder får sina egna bilder.</p>
+        </article>
+      ))}
 
-          <div className="homeFinal" style={{ marginTop: 28 }}>
-            <h2 className="h2 homeSectionTitle homeSectionTitleSingle">Vill du ha en hemsida som passar din verksamhet?</h2>
-            <p className="lede">Berätta vad du gör och vad kunderna behöver hitta. Jag återkommer med ett förslag på upplägg.</p>
-            <div className="row" style={{ marginTop: 14 }}>
-              <Link className="btn" to={pagePath("hemsidorKontakt")}>
-                Ta kontakt
-              </Link>
-              <Link className="btn btn-home-outline" to={pagePath("hemsidorPriser")}>
-                Se paket och priser
-              </Link>
-            </div>
-          </div>
+      <section className="hwBlock">
+        <div className="hwInner">
+          <h2>Exempelsajter för paketen</h2>
+          <p className="hwIntro">
+            Exemplen är påhittade verksamheter med bilder från Unsplash. Riktiga kunder får sina egna bilder.
+          </p>
+          <ul className="hwDemos">
+            {demos.map((demo) => (
+              <li key={demo.name}>
+                <a className="hwWorkShot" href={demo.href} tabIndex={-1} aria-hidden="true">
+                  <img src={demo.image} alt="" width="1200" height="800" loading="lazy" />
+                </a>
+                <h3>{demo.name}</h3>
+                <p>{demo.text}</p>
+                <a className="hwLink" href={demo.href}>
+                  {demo.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <EndCta
+        title="Vill du ha en hemsida som passar din verksamhet?"
+        text="Berätta vad du gör och vad kunderna behöver hitta. Jag återkommer med ett förslag på upplägg."
+        secondaryTo={pagePath("hemsidorPriser")}
+        secondaryLabel="Se paket och priser"
+      />
     </>
   );
 }

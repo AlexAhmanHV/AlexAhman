@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import Seo from "../Seo";
-import { SITE_URL } from "../routes";
+import GuideArticle from "../components/GuideArticle";
 import { hemsidorCasePath, pagePath } from "../paths";
 
 const PATH = pagePath("hemsidorGuide");
@@ -127,31 +125,6 @@ const examples = [
   },
 ];
 
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: copy.title,
-  description: copy.seoDescription,
-  inLanguage: "sv",
-  datePublished: PUBLISHED,
-  dateModified: MODIFIED,
-  image: `${SITE_URL}${SHARE_IMAGE}`,
-  mainEntityOfPage: `${SITE_URL}${PATH}`,
-  author: { "@type": "Person", name: "Alexander Åhman", url: SITE_URL },
-  publisher: { "@id": `${SITE_URL}/#business` },
-};
-
-const num = (i) => String(i + 1).padStart(2, "0");
-
-function Rule({ rule }) {
-  return (
-    <p className="guideRule">
-      <span className="guideRuleLabel">{rule.label}</span>
-      {rule.text}
-    </p>
-  );
-}
-
 function loadChecklist() {
   try {
     const saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY));
@@ -179,20 +152,20 @@ function Checklist() {
 
   return (
     <>
-      <div className="guideProgress" aria-live="polite">
+      <div className="hwProgress" aria-live="polite">
         <span>
           <strong>{count}</strong> av {checklist.length} klara
         </span>
         {count > 0 ? (
-          <button type="button" className="guideReset" onClick={() => update(checklist.map(() => false))}>
+          <button type="button" className="hwReset" onClick={() => update(checklist.map(() => false))}>
             Börja om
           </button>
         ) : null}
       </div>
-      <div className="guideProgressBar" aria-hidden="true">
+      <div className="hwProgressBar" aria-hidden="true">
         <span style={{ width: `${(count / checklist.length) * 100}%` }} />
       </div>
-      <ul className="guideChecklist">
+      <ul className="hwChecklist">
         {checklist.map((item, i) => (
           <li key={item}>
             <label className={done[i] ? "isDone" : undefined}>
@@ -210,160 +183,86 @@ function Checklist() {
   );
 }
 
-export default function GuideHemsida() {
+function Summary() {
   return (
-    <>
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-      </Helmet>
-
-      <Seo
-        lang="sv"
-        pathname={PATH}
-        title={copy.seoTitle}
-        description={copy.seoDescription}
-        siteUrl={SITE_URL}
-        svOnly
-        image={SHARE_IMAGE}
-        type="article"
-      />
-
-      <article className="section fadeUp guideArticle" style={{ borderTop: "none" }}>
-        <div className="container">
-          <div className="guideColumn">
-            <header className="guideHero">
-              <div className="guideHeroText">
-                <div className="kicker">{copy.kicker}</div>
-                <h1 className="h2 guideTitle">{copy.title}</h1>
-                <p className="guideByline">{copy.byline}</p>
-                <p className="lede">{copy.lede}</p>
-              </div>
-              <img
-                className="guideFigure"
-                src="/guide/butik-och-hemsida.webp"
-                width="1376"
-                height="768"
-                alt="Tecknad butik med randig markis bredvid en mobil som visar samma butik som hemsida, med karta och öppettider."
-              />
-            </header>
-
-            <nav className="guideSummary" aria-label="Kortversionen">
-              <p className="kicker">Kortversionen</p>
-              <ol>
-                {sections.map((s, i) => (
-                  <li key={s.id}>
-                    <a href={`#${s.id}`}>
-                      <span className="guideSummaryNum">{num(i)}</span>
-                      <span>{s.short}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-              <div className="guideSummaryLinks">
-                <a className="btn" href="#checklista">
-                  Hoppa till checklistan ↓
-                </a>
-                <a className="textLink" href="#exempel">
-                  Exempel från Västervik
-                </a>
-              </div>
-            </nav>
-
-            {sections.map((s, i) => (
-              <section className="guideSection" id={s.id} key={s.id}>
-                <div className="guideSectionHead">
-                  <span className="guideNum" aria-hidden="true">
-                    {num(i)}
-                  </span>
-                  <h2>{s.title}</h2>
-                </div>
-                <div className={`guideSectionIntro${s.rule ? " hasRule" : ""}`}>
-                  {s.rule ? <Rule rule={s.rule} /> : null}
-                  <div className="guideSectionText">
-                    {s.paras.map((p) => (
-                      <p key={p}>{p}</p>
-                    ))}
-                  </div>
-                </div>
-                {s.list ? (
-                  <ol className="guideLines guideLinesWide">
-                    {s.list.map((item, j) => (
-                      <li key={item}>
-                        <span className="guideLinesNum">{j + 1}</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {s.points ? (
-                  <dl className={`guideLines guideLinesWide guideLinesCols${s.points.length}`}>
-                    {s.points.map(([term, text]) => (
-                      <div key={term}>
-                        <dt>{term}</dt>
-                        <dd>{text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : null}
-                {s.after ? <p className="guideAfter">{s.after}</p> : null}
-              </section>
+    <nav className="hwBlock hwSummary" aria-label="Kortversionen">
+      <div className="hwInner hwGuideSection">
+        <h2>Kortversionen</h2>
+        <div>
+          <ol>
+            {sections.map((s) => (
+              <li key={s.id}>
+                <Link to={`#${s.id}`}>{s.short}</Link>
+              </li>
             ))}
-
-            <section className="guideSection guideChecklistSection" id="checklista">
-              <h2>Checklista</h2>
-              <p>Gå igenom din nuvarande hemsida, eller planen för en ny, och bocka av:</p>
-              <Checklist />
-            </section>
-
-            <section className="guideSection" id="exempel">
-              <h2>Exempel från Västervik</h2>
-              <div className="grid cols-2" style={{ marginTop: 14 }}>
-                {examples.map((ex) => (
-                  <div className="card" key={ex.title}>
-                    <h3 style={{ fontSize: 18, fontWeight: 700 }}>{ex.title}</h3>
-                    <p style={{ marginTop: 10 }}>{ex.text}</p>
-                    <Link className="textLink" to={ex.to} style={{ marginTop: 14 }}>
-                      Läs caset
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="guideSection">
-              <h2>Fler guider</h2>
-              <ul className="guideRelated">
-                <li>
-                  <Link className="textLink" to={pagePath("hemsidorGuideKostnad")}>
-                    Vad kostar en hemsida för ett litet företag?
-                  </Link>
-                </li>
-                <li>
-                  <Link className="textLink" to={pagePath("hemsidorGuideWebbutik")}>
-                    Webbutik för en lokal butik: vad behövs?
-                  </Link>
-                </li>
-              </ul>
-            </section>
-
-            <div className="homeFinal" style={{ marginTop: 36 }}>
-              <h2 className="h2 homeSectionTitle homeSectionTitleSingle">Vill du ha hjälp att gå igenom din hemsida?</h2>
-              <p className="lede">
-                Skicka adressen till din nuvarande sida, eller berätta vad du behöver. Jag går igenom den mot
-                checklistan och återkommer med konkreta förbättringar.
-              </p>
-              <div className="row" style={{ marginTop: 14 }}>
-                <Link className="btn" to={pagePath("hemsidorKontakt")}>
-                  Ta kontakt
-                </Link>
-                <Link className="btn btn-home-outline" to={pagePath("hemsidor")}>
-                  Hemsida i Västervik
-                </Link>
-              </div>
-            </div>
+          </ol>
+          <div className="hwActions">
+            <Link className="hwBtn isDark" to="#checklista">
+              Hoppa till checklistan
+            </Link>
+            <Link className="hwBtn isLine" to="#exempel">
+              Exempel från Västervik
+            </Link>
           </div>
         </div>
-      </article>
-    </>
+      </div>
+    </nav>
+  );
+}
+
+export default function GuideHemsida() {
+  return (
+    <GuideArticle
+      path={PATH}
+      published={PUBLISHED}
+      modified={MODIFIED}
+      copy={copy}
+      shareImage={SHARE_IMAGE}
+      image={{
+        src: "/guide/butik-och-hemsida.webp",
+        width: 1376,
+        height: 768,
+        alt: "Tecknad butik med randig markis bredvid en mobil som visar samma butik som hemsida, med karta och öppettider.",
+      }}
+      summary={<Summary />}
+      sections={sections}
+      relatedTitle="Fler guider"
+      related={[
+        { to: pagePath("hemsidorGuideKostnad"), label: "Vad kostar en hemsida för ett litet företag?" },
+        { to: pagePath("hemsidorGuideWebbutik"), label: "Webbutik för en lokal butik: vad behövs?" },
+      ]}
+      cta={{
+        title: "Vill du ha hjälp att gå igenom din hemsida?",
+        text: "Skicka adressen till din nuvarande sida, eller berätta vad du behöver. Jag går igenom den mot checklistan och återkommer med konkreta förbättringar.",
+        secondaryTo: pagePath("hemsidor"),
+        secondaryLabel: "Hemsida i Västervik",
+      }}
+    >
+      <section className="hwGuideSection" id="checklista">
+        <h2>Checklista</h2>
+        <div>
+          <p>Gå igenom din nuvarande hemsida, eller planen för en ny, och bocka av:</p>
+          <Checklist />
+        </div>
+      </section>
+
+      <section className="hwGuideSection" id="exempel">
+        <h2>Exempel från Västervik</h2>
+        <dl className="hwPoints">
+          {examples.map((ex) => (
+            <div key={ex.title}>
+              <dt>{ex.title}</dt>
+              <dd>
+                {ex.text}
+                <br />
+                <Link className="hwLink" to={ex.to} aria-label={`Läs caset om ${ex.title}`}>
+                  Läs caset
+                </Link>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </GuideArticle>
   );
 }
