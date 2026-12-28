@@ -14,7 +14,7 @@ import { SITE_URL } from "../routes";
 
 // Delad startsida utan meny och sidfot: hemsidor till vänster, systemutveckling
 // till höger. Ett klick låter halvan fylla skärmen innan navigeringen sker.
-const EXPAND_MS = 500;
+const EXPAND_MS = 200;
 
 const copy = {
   sv: {
@@ -25,8 +25,8 @@ const copy = {
     hemsidor: {
       kicker: "Hemsidor",
       heading: "Hemsidor för företag i Västervik",
-      meta: "Fast pris · klart på ca 2 veckor",
-      cta: "Se paket",
+      meta: "Fast pris · klart på 2–6 veckor",
+      cta: "Se hemsidor",
     },
     dev: {
       kicker: "Systemutveckling",
@@ -45,7 +45,7 @@ const copy = {
       kicker: "Websites",
       heading: "Websites for local businesses",
       meta: "In Swedish · Västervik",
-      cta: "View packages",
+      cta: "View websites",
     },
     dev: {
       kicker: "Software development",

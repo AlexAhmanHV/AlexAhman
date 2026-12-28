@@ -40,8 +40,11 @@ export default function useMotionEffects(routeKey) {
     const parallaxElements = Array.from(root.querySelectorAll("[data-parallax='hero']"));
 
     root.querySelectorAll(STAGGER_GROUPS.join(", ")).forEach((group) => {
+      // Fördröjningen räknas per rad, så att sista kortet i en lång lista inte dröjer.
+      // En kolumn (mobil) ger ingen fördröjning alls.
+      const columns = getComputedStyle(group).gridTemplateColumns.split(" ").length;
       Array.from(group.children).forEach((child, index) => {
-        child.style.setProperty("--stagger-delay", `${index * 80}ms`);
+        child.style.setProperty("--stagger-delay", `${(index % columns) * 60}ms`);
         staggerChildren.push(child);
       });
     });

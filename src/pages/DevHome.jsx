@@ -34,7 +34,7 @@ const copy = {
       "Dokumenterar beslut så teamet kan fortsätta",
       "Prioriterar det som får lösningen i händerna på användare",
     ],
-    selectedKicker: "Selected work",
+    selectedKicker: "Utvalda projekt",
     selectedTitle: "Tre projekt som visar hur jag tänker när det ska bli mer än en snygg vy.",
     caseLabels: {
       problem: "Problem",
@@ -118,7 +118,7 @@ const copy = {
         stack: ["Systemskiss", "Datamodell", "API-plan", "Roadmap", "Risklista"],
       },
     ],
-    howKicker: "How I work",
+    howKicker: "Så jobbar jag",
     howTitle: "Jag arbetar nära problemet, inte bara briefen.",
     howIntro:
       "Min process är ganska rak: förstå vad som faktiskt ska hända i verksamheten, skissa systemet runt det och bygga i steg som går att testa tidigt.",
