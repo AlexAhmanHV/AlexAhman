@@ -19,7 +19,7 @@ const EXPAND_MS = 200;
 const copy = {
   sv: {
     title: "Alexander Åhman – hemsidor och systemutveckling i Västervik",
-    description: "Hemsidor för företag och föreningar i Västervik, och systemutveckling med React, Laravel och PostgreSQL.",
+    description: "Hemsidor för företag och föreningar i Västervik, och systemutvecklare att anlita som konsult: React, Laravel och PostgreSQL.",
     toggleLabel: "Switch to English",
     logoAlt: "Alex Ahman logotyp",
     hemsidor: {
@@ -30,7 +30,7 @@ const copy = {
     },
     dev: {
       kicker: "Systemutveckling",
-      heading: "Systemutvecklare",
+      heading: "Systemutvecklare och konsult",
       meta: "Fullstack · React, Laravel, TypeScript, Python",
       cta: "Se projekt",
     },
@@ -38,7 +38,7 @@ const copy = {
   },
   en: {
     title: "Alexander Ahman – websites and software development in Västervik",
-    description: "Websites for local businesses in Västervik, and software development with React, Laravel, and PostgreSQL.",
+    description: "Websites for local businesses in Västervik, and software development consulting with React, Laravel, and PostgreSQL.",
     toggleLabel: "Byt till svenska",
     logoAlt: "Alex Ahman logo",
     hemsidor: {
@@ -49,7 +49,7 @@ const copy = {
     },
     dev: {
       kicker: "Software development",
-      heading: "Software developer",
+      heading: "Software developer and consultant",
       meta: "Fullstack · React, Laravel, TypeScript, Python",
       cta: "View projects",
     },

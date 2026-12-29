@@ -14,10 +14,11 @@ export default function TrackLayout({ lang, track }) {
   return (
     <>
       <Nav lang={lang} items={items} crossLink={crossLink} showLangToggle={isDev || isNeutral} />
+      {/* Spåren delar formspråk (hemsidor.css): orange för hemsidor, grönt för utveckling. */}
       {/* key per adress: main monteras om vid varje sidbyte så att övergången spelas upp */}
       <main
         key={pathname}
-        className={`pageShell routeTransition${track === "hemsidor" ? " hw" : ""}`}
+        className={`pageShell routeTransition${track === "hemsidor" ? " hw" : isDev ? " hw hwDev" : ""}`}
         data-page-shell
       >
         <Outlet />
