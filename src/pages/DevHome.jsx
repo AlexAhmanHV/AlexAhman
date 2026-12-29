@@ -45,7 +45,6 @@ const copy = {
         title: "Fairway, golfstatistik med AI",
         text: "Golfaren loggar rundan hål för hål eller läser in en skärmbild. AI:n ger förslag på vad som är värt att träna på, och API-nyckeln stannar på servern.",
         alt: "Statistiksidan i Fairway med snittscore och resultat över tid",
-        href: "https://golf-scorecard-ok6r.onrender.com/",
       },
     ],
     readCase: "Läs caset",
@@ -118,7 +117,6 @@ const copy = {
         title: "Fairway, golf statistics with AI",
         text: "Golfers log the round hole by hole or import a screenshot. The AI suggests what is worth practicing, and the API key stays on the server.",
         alt: "Statistics page in Fairway with average score and results over time",
-        href: "https://golf-scorecard-ok6r.onrender.com/",
       },
     ],
     readCase: "Read the case",
@@ -282,9 +280,11 @@ export default function DevHome({ lang }) {
                       <Link className="hwLink" to={devCasePath(item.slug, lang)} aria-label={`${t.readCase}: ${item.title}`}>
                         {t.readCase}
                       </Link>
-                      <a className="hwLink" href={item.href} target="_blank" rel="noreferrer" aria-label={`${t.openApp}: ${item.title}`}>
-                        {t.openApp}
-                      </a>
+                      {item.href ? (
+                        <a className="hwLink" href={item.href} target="_blank" rel="noreferrer" aria-label={`${t.openApp}: ${item.title}`}>
+                          {t.openApp}
+                        </a>
+                      ) : null}
                     </div>
                   </div>
                 </div>

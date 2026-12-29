@@ -66,8 +66,6 @@ export const PROJECT_CARDS = {
         "Jag byggde en fullstack Next.js-app med hål-för-hål-scorecard, localStorage-lagring, statistikdiagram, screenshot-import via AI-vision och Claude-driven coachinganalys per runda.",
       stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Anthropic SDK", "Zod", "Render"],
       slug: "fairway",
-      href: "https://golf-scorecard-ok6r.onrender.com/",
-      linkText: "Öppna appen",
     },
     {
       title: "Kvitt",
@@ -77,8 +75,6 @@ export const PROJECT_CARDS = {
         "Jag byggde en Laravel + Inertia + Vue-app med grupper, delade utlägg och en girig skuldförenklingsalgoritm som räknar ut det minsta antalet transaktioner som krävs för att göra upp hela gruppens mellanhavanden, plus påminnelser med en atomärt skyddad nedkylning.",
       stack: ["Laravel 13", "PHP 8.3", "Inertia.js", "Vue 3", "PostgreSQL", "Pest", "Larastan", "Tailwind v4", "Render"],
       slug: "kvitt",
-      href: "https://kvitt-web.onrender.com/",
-      linkText: "Öppna appen",
     },
     {
       title: "FlagForge",
@@ -88,8 +84,6 @@ export const PROJECT_CARDS = {
         "Jag byggde en Laravel-baserad feature-flag-kontrollpanel à la LaunchDarkly: projekt-scopade API-nycklar, deterministisk rollout-hashning, ett draft/publish-flöde per miljö med tvåpersonersgodkännande för kritiska flaggor, en \"break-glass\"-nödöppning, och en omutlig audit-logg med kontrollsummekedja.",
       stack: ["Laravel 12", "PHP 8.3", "PostgreSQL", "PHPUnit", "Pint", "GitHub Actions", "Render"],
       slug: "flagforge",
-      href: "https://flagforge-ira0.onrender.com/",
-      linkText: "Öppna appen",
     },
     {
       title: "FX Monitor",
@@ -145,8 +139,6 @@ export const PROJECT_CARDS = {
         "I built a full-stack Next.js app with a hole-by-hole scorecard, localStorage persistence, statistics charts, screenshot import via AI vision, and Claude-powered coaching analysis per round.",
       stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Anthropic SDK", "Zod", "Render"],
       slug: "fairway",
-      href: "https://golf-scorecard-ok6r.onrender.com/",
-      linkText: "Open app",
     },
     {
       title: "Kvitt",
@@ -156,8 +148,6 @@ export const PROJECT_CARDS = {
         "I built a Laravel + Inertia + Vue app with groups, split expenses, and a greedy debt-simplification algorithm that computes the minimum number of transactions needed to settle the whole group, plus reminders with an atomically-protected cooldown.",
       stack: ["Laravel 13", "PHP 8.3", "Inertia.js", "Vue 3", "PostgreSQL", "Pest", "Larastan", "Tailwind v4", "Render"],
       slug: "kvitt",
-      href: "https://kvitt-web.onrender.com/",
-      linkText: "Open app",
     },
     {
       title: "FlagForge",
@@ -167,8 +157,6 @@ export const PROJECT_CARDS = {
         "I built a Laravel-based feature-flag control plane in the style of LaunchDarkly: project-scoped API keys, deterministic rollout hashing, a draft/publish workflow per environment with two-person approval for critical flags, a break-glass emergency override, and an immutable audit log with a checksum chain.",
       stack: ["Laravel 12", "PHP 8.3", "PostgreSQL", "PHPUnit", "Pint", "GitHub Actions", "Render"],
       slug: "flagforge",
-      href: "https://flagforge-ira0.onrender.com/",
-      linkText: "Open app",
     },
     {
       title: "FX Monitor",

@@ -80,9 +80,11 @@ export default function Projects({ lang }) {
                       <Link className="hwLink" to={devCasePath(item.slug, lang)} aria-label={`${t.readCase}: ${item.title}`}>
                         {t.readCase}
                       </Link>
-                      <a className="hwLink" href={item.href} target="_blank" rel="noreferrer" aria-label={`${item.linkText}: ${item.title}`}>
-                        {item.linkText}
-                      </a>
+                      {item.href ? (
+                        <a className="hwLink" href={item.href} target="_blank" rel="noreferrer" aria-label={`${item.linkText}: ${item.title}`}>
+                          {item.linkText}
+                        </a>
+                      ) : null}
                     </div>
                   </div>
                 </li>

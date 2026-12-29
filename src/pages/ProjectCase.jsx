@@ -156,8 +156,6 @@ const cases = {
       result:
         "Projektet visar att jag kan bygga AI-integrationer på ett säkert och strukturerat sätt: rätt lager för rätt ansvar, utan att exponera känsliga nycklar eller returnera ovaliderad data.",
       stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Anthropic SDK", "Zod", "WebGL", "Render"],
-      href: "https://golf-scorecard-ok6r.onrender.com/",
-      linkText: "Öppna Fairway",
       screenshots: [
         { src: "/projects/fairway/dashboard.png", alt: "Dashboard med rundhistorik och snabbåtgärder" },
         { src: "/projects/fairway/scorecard.png", alt: "Hål-för-hål-scorekort med live-summering" },
@@ -185,8 +183,6 @@ const cases = {
       result:
         "The project shows that I can build AI integrations in a secure and structured way: the right layer for the right responsibility, without exposing sensitive keys or returning unvalidated data.",
       stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Anthropic SDK", "Zod", "WebGL", "Render"],
-      href: "https://golf-scorecard-ok6r.onrender.com/",
-      linkText: "Open Fairway",
       screenshots: [
         { src: "/projects/fairway/dashboard.png", alt: "Dashboard with round history and quick actions" },
         { src: "/projects/fairway/scorecard.png", alt: "Hole-by-hole scorecard with live running totals" },
@@ -342,8 +338,6 @@ const cases = {
       result:
         "Projektet visar att jag kan lösa ett riktigt algoritmproblem (skuldförenkling) och hantera race conditions korrekt, inte bara bygga formulär och tabeller.",
       stack: ["Laravel 13", "PHP 8.3", "Inertia.js", "Vue 3", "PostgreSQL", "Pest", "Larastan", "Tailwind v4", "Render"],
-      href: "https://kvitt-web.onrender.com/",
-      linkText: "Öppna Kvitt",
       screenshots: [
         { src: "/projects/kvitt/group-overview.png", alt: "Gruppvy med utlägg, nettosaldo och föreslagna uppgörelser", portrait: true },
         { src: "/projects/kvitt/new-expense.png", alt: "Formulär för nytt utlägg med jämn/anpassad delning", portrait: true },
@@ -370,8 +364,6 @@ const cases = {
       result:
         "The project shows I can solve a real algorithmic problem (debt simplification) and handle race conditions correctly, not just build forms and tables.",
       stack: ["Laravel 13", "PHP 8.3", "Inertia.js", "Vue 3", "PostgreSQL", "Pest", "Larastan", "Tailwind v4", "Render"],
-      href: "https://kvitt-web.onrender.com/",
-      linkText: "Open Kvitt",
       screenshots: [
         { src: "/projects/kvitt/group-overview.png", alt: "Group view with expenses, net balance, and suggested settlements", portrait: true },
         { src: "/projects/kvitt/new-expense.png", alt: "New expense form with even/custom split", portrait: true },
@@ -401,10 +393,6 @@ const cases = {
       result:
         "Projektet visar att jag kan designa behörighet, godkännandeflöden och spårbarhet för ett internt utvecklarverktyg — governance som förstaklassmedborgare, inte en eftertanke.",
       stack: ["Laravel 12", "PHP 8.3", "PostgreSQL", "PHPUnit", "Pint", "GitHub Actions", "Render"],
-      href: "https://flagforge-ira0.onrender.com/",
-      linkText: "Öppna FlagForge",
-      secondaryHref: "https://flagforge-ira0.onrender.com/status",
-      secondaryLinkText: "Se live-status (SLO, cache, audit-kedja)",
       screenshots: [
         { src: "/projects/flagforge/project-environments.png", alt: "Per-miljö release-flöde: policy, publicering, snapshots och test-utvärdering" },
         { src: "/projects/flagforge/login.png", alt: "Inloggningssidan med FlagForges kontrollpanel-hero" },
@@ -433,10 +421,6 @@ const cases = {
       result:
         "The project shows I can design permissions, approval flows, and traceability for an internal developer tool — governance as a first-class citizen, not an afterthought.",
       stack: ["Laravel 12", "PHP 8.3", "PostgreSQL", "PHPUnit", "Pint", "GitHub Actions", "Render"],
-      href: "https://flagforge-ira0.onrender.com/",
-      linkText: "Open FlagForge",
-      secondaryHref: "https://flagforge-ira0.onrender.com/status",
-      secondaryLinkText: "See live status (SLO, cache, audit chain)",
       screenshots: [
         { src: "/projects/flagforge/project-environments.png", alt: "Per-environment release workflow: policy, publish, snapshots, and test evaluation" },
         { src: "/projects/flagforge/login.png", alt: "Sign-in page with the FlagForge control plane hero" },

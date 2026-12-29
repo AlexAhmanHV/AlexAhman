@@ -26,16 +26,13 @@ export default function CaseView({ item, lang, image, band, shots, onOpenShot, l
   return (
     <>
       <PageHero title={item.title} lede={item.lede} image={image} band={band}>
-        <div className="hwActions">
-          <a className="hwBtn isPaper" href={item.href} target="_blank" rel="noreferrer">
-            {item.linkText}
-          </a>
-          {item.secondaryHref ? (
-            <a className="hwBtn isLine" href={item.secondaryHref} target="_blank" rel="noreferrer">
-              {item.secondaryLinkText}
+        {item.href ? (
+          <div className="hwActions">
+            <a className="hwBtn isPaper" href={item.href} target="_blank" rel="noreferrer">
+              {item.linkText}
             </a>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </PageHero>
 
       <section className="hwBlock">
