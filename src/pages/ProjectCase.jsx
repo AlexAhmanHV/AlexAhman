@@ -29,14 +29,14 @@ const cases = {
         "Varje verksamhet har egen data och egna behörigheter för ägare, chef och personal.",
         "Schemat hämtas om var femte sekund. Det räcker gott och sparar en extra server.",
         "Varje besökare får en egen kopia att prova i, så ingen förstör för någon annan.",
-        "108 automatiska tester för bokning, behörighet och provmiljöer.",
+        "113 automatiska tester för bokning, behörighet och provmiljöer.",
       ],
       result:
         "Projektet visar min förmåga att bygga affärsnära system där datamodell, användarflöde, behörighet och deployment behöver fungera ihop.",
       stack: ["Laravel 11", "PHP 8.3", "Neon PostgreSQL", "Blade", "Tailwind", "Alpine.js", "Render"],
       screenshots: [
         { src: "/projects/venueflow/schema.png", alt: "Personalens schema med dagens bokningar per bana och bord" },
-        { src: "/projects/venueflow/booking.png", alt: "Gästbokningsflöde: välj aktivitet och lediga tider" },
+        { src: "/projects/venueflow/booking.png", alt: "Gästens bokning med lediga tider som knappar för varje bord" },
         { src: "/projects/venueflow/floor-plan.png", alt: "Golvplan som visar vilka banor och bord som är upptagna, lediga eller snart får gäster" },
       ],
       href: "https://venueflow-wjh1.onrender.com/",
@@ -58,14 +58,14 @@ const cases = {
         "Each venue has its own data and its own permissions for owner, manager, and staff.",
         "The schedule refreshes every five seconds. That is plenty, and it saves an extra server.",
         "Every visitor gets their own copy to try, so nobody can spoil it for anyone else.",
-        "108 automated tests for booking, permissions, and trial copies.",
+        "113 automated tests for booking, permissions, and trial copies.",
       ],
       result:
         "The project shows my ability to build business-facing systems where data model, user flow, permissions, and deployment need to work together.",
       stack: ["Laravel 11", "PHP 8.3", "Neon PostgreSQL", "Blade", "Tailwind", "Alpine.js", "Render"],
       screenshots: [
         { src: "/projects/venueflow/schema.png", alt: "The staff schedule with today's bookings per lane and table" },
-        { src: "/projects/venueflow/booking.png", alt: "Guest booking flow: choosing an activity and an available time" },
+        { src: "/projects/venueflow/booking.png", alt: "The guest booking page with free times as buttons for each table" },
         { src: "/projects/venueflow/floor-plan.png", alt: "Floor plan showing which lanes and tables are taken, free, or expecting guests soon" },
       ],
       href: "https://venueflow-wjh1.onrender.com/",
