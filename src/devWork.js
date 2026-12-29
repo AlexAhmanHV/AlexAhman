@@ -3,7 +3,7 @@
 const image = (file, height = 900) => ({ src: `/projects/${file}.webp`, width: 1280, height });
 
 export const DEV_WORK = {
-  venueflow: { band: "isVenue", hero: image("venueflow/landing"), list: image("venueflow/floor-plan") },
+  venueflow: { band: "isVenue", hero: image("venueflow/schema"), list: image("venueflow/floor-plan") },
   "fx-monitor": { band: "isFx", hero: image("fx-monitor/dashboard", 1400), list: image("fx-monitor/dashboard", 1400) },
   fairway: { band: "isFairway", hero: image("fairway/dashboard", 1363), list: image("fairway/stats", 2097) },
   kommunfotboll: { band: "isKommun", hero: image("kommunfotboll/home"), list: image("kommunfotboll/home") },

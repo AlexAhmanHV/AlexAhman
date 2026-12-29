@@ -19,27 +19,28 @@ const cases = {
       seoDescription:
         "Case om VenueFlow: ett multi-tenant bokningssystem byggt i Laravel, Neon PostgreSQL och Alpine.js med RBAC, konfliktkontroll, visuell golvplan och publik gästbokning.",
       lede:
-        "VenueFlow är ett bokningssystem för aktivitets- och restaurangmiljöer där gäster ska kunna boka utan konto och personalen behöver hantera resurser, tider och roller internt.",
+        "VenueFlow är ett bokningssystem för ställen med banor, biljard och bord. Gästen bokar utan konto och personalen ser bokningen i sitt schema inom några sekunder.",
       problem:
-        "Bokningsflöden blir snabbt komplexa när flera resurser, tider, roller och tenants delar samma system. Den publika gästen behöver ett enkelt flöde, medan verksamheten behöver kontroll bakom kulisserna.",
+        "Gästen vill boka snabbt. Personalen behöver veta vem som kommer, var de ska sitta och vad som är ledigt, och två gäster får aldrig få samma tid.",
       solution:
-        "Jag byggde en Laravel-plattform med publik gästbokning, admin- och staff-vyer, tenant-isolering, rollbaserad åtkomst och transaktionssäker konfliktkontroll.",
+        "Jag byggde gästernas bokning och personalens schema i samma system. Personalen drar en bokning till en annan bana, checkar in gäster och ser läget på en golvplan. Vem som helst kan prova allt i en egen kopia som raderas efter ett dygn.",
       decisions: [
-        "Tenant-isolering för att hålla verksamheters data separerad.",
-        "Policies/Gates för att göra behörigheter tydliga i koden.",
-        "Neon (serverless PostgreSQL) för relationsdata utan manuell drift.",
-        "Render-deployment för att få appen live utan onödig driftkomplexitet.",
+        "Databasen själv stoppar dubbelbokningar, även om två gäster bokar i samma sekund.",
+        "Varje verksamhet har egen data och egna behörigheter för ägare, chef och personal.",
+        "Schemat hämtas om var femte sekund. Det räcker gott och sparar en extra server.",
+        "Varje besökare får en egen kopia att prova i, så ingen förstör för någon annan.",
+        "108 automatiska tester för bokning, behörighet och provmiljöer.",
       ],
       result:
         "Projektet visar min förmåga att bygga affärsnära system där datamodell, användarflöde, behörighet och deployment behöver fungera ihop.",
       stack: ["Laravel 11", "PHP 8.3", "Neon PostgreSQL", "Blade", "Tailwind", "Alpine.js", "Render"],
       screenshots: [
-        { src: "/projects/venueflow/landing.png", alt: "Publik restaurangsida med bokningsstatus och steg-för-steg-guide" },
+        { src: "/projects/venueflow/schema.png", alt: "Personalens schema med dagens bokningar per bana och bord" },
         { src: "/projects/venueflow/booking.png", alt: "Gästbokningsflöde: välj aktivitet och lediga tider" },
-        { src: "/projects/venueflow/floor-plan.png", alt: "Live board med visuell golvplan, färgkodad efter beläggning" },
+        { src: "/projects/venueflow/floor-plan.png", alt: "Golvplan som visar vilka banor och bord som är upptagna, lediga eller snart får gäster" },
       ],
       href: "https://venueflow-wjh1.onrender.com/",
-      linkText: "Öppna VenueFlow",
+      linkText: "Prova VenueFlow",
     },
     en: {
       title: "VenueFlow",
@@ -47,27 +48,28 @@ const cases = {
       seoDescription:
         "Case study for VenueFlow: a multi-tenant booking system built with Laravel, Neon PostgreSQL, and Alpine.js, with RBAC, conflict checks, a visual floor plan, and public guest booking.",
       lede:
-        "VenueFlow is a booking system for activity and restaurant venues where guests can book without accounts while staff manage resources, times, and roles internally.",
+        "VenueFlow is a booking system for venues with golf bays, pool tables, and dining tables. Guests book without an account, and staff see the booking in their schedule within seconds.",
       problem:
-        "Booking flows get complex quickly when resources, times, roles, and tenants share the same system. The public guest needs a simple flow, while the business needs control behind the scenes.",
+        "Guests want to book quickly. Staff need to know who is coming, where they will sit, and what is free, and two guests must never get the same time.",
       solution:
-        "I built a Laravel platform with public guest booking, admin and staff views, tenant isolation, role-based access, and transaction-safe conflict checks.",
+        "I built the guest booking and the staff schedule in one system. Staff drag a booking to another lane, check guests in, and see the room on a floor plan. Anyone can try it all in their own copy, which is deleted after a day.",
       decisions: [
-        "Tenant isolation to keep business data separated.",
-        "Policies/Gates to make permissions explicit in code.",
-        "Neon (serverless PostgreSQL) for relational data with no manual operations.",
-        "Render deployment to get the app live without unnecessary operational complexity.",
+        "The database itself stops double bookings, even if two guests book in the same second.",
+        "Each venue has its own data and its own permissions for owner, manager, and staff.",
+        "The schedule refreshes every five seconds. That is plenty, and it saves an extra server.",
+        "Every visitor gets their own copy to try, so nobody can spoil it for anyone else.",
+        "108 automated tests for booking, permissions, and trial copies.",
       ],
       result:
         "The project shows my ability to build business-facing systems where data model, user flow, permissions, and deployment need to work together.",
       stack: ["Laravel 11", "PHP 8.3", "Neon PostgreSQL", "Blade", "Tailwind", "Alpine.js", "Render"],
       screenshots: [
-        { src: "/projects/venueflow/landing.png", alt: "Public restaurant page with booking status and a step-by-step guide" },
+        { src: "/projects/venueflow/schema.png", alt: "The staff schedule with today's bookings per lane and table" },
         { src: "/projects/venueflow/booking.png", alt: "Guest booking flow: choosing an activity and an available time" },
-        { src: "/projects/venueflow/floor-plan.png", alt: "Live board with a visual floor plan, color-coded by occupancy" },
+        { src: "/projects/venueflow/floor-plan.png", alt: "Floor plan showing which lanes and tables are taken, free, or expecting guests soon" },
       ],
       href: "https://venueflow-wjh1.onrender.com/",
-      linkText: "Open VenueFlow",
+      linkText: "Try VenueFlow",
     },
   },
   "fx-monitor": {
