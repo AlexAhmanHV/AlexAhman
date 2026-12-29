@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import { BUSINESS } from "../../business";
-import { pagePath } from "../../paths";
 
-// Kontaktsidan i hemsidespåret. Contact äger texterna och skickar formuläret.
-export default function ContactView({ t, bookingUrl, formAction, status, isSubmitting, onSubmit }) {
+// Kontaktsidan i båda spåren. Contact äger texterna och skickar formuläret.
+export default function ContactView({ t, track, links, bookingUrl, formAction, status, isSubmitting, onSubmit }) {
   return (
     <>
       <section className="hwHero hwContact">
@@ -24,10 +23,10 @@ export default function ContactView({ t, bookingUrl, formAction, status, isSubmi
 
           <form className="hwForm" action={formAction} method="POST" onSubmit={onSubmit}>
             <h2>{t.formTitle}</h2>
-            <input type="hidden" name="spår" value="hemsidor" />
+            <input type="hidden" name="spår" value={track} />
             <label htmlFor="contact-name">{t.name}</label>
             <input id="contact-name" name="name" autoComplete="name" required />
-            <label htmlFor="contact-email">E-post</label>
+            <label htmlFor="contact-email">{t.email}</label>
             <input id="contact-email" type="email" name="email" autoComplete="email" required />
             <label htmlFor="contact-message">{t.message}</label>
             <textarea id="contact-message" name="message" rows="6" required />
@@ -61,19 +60,13 @@ export default function ContactView({ t, bookingUrl, formAction, status, isSubmi
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="hwNote">
-              Första samtalet tar 15–20 minuter och är kostnadsfritt. Jag finns i Västervik och jobbar även på distans.
-            </p>
+            <p className="hwNote">{t.note}</p>
             <div className="hwMore">
-              <Link className="hwLink" to={pagePath("hemsidorPriser")}>
-                Priser
-              </Link>
-              <Link className="hwLink" to={pagePath("hemsidorExempel")}>
-                Exempel
-              </Link>
-              <Link className="hwLink" to={pagePath("hemsidorGuide")}>
-                Guide
-              </Link>
+              {links.map(([label, to]) => (
+                <Link className="hwLink" key={to} to={to}>
+                  {label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

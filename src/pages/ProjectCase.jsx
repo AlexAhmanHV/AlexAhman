@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../Seo";
 import CaseView from "../components/hemsidor/CaseView";
+import EndCta from "../components/hemsidor/EndCta";
+import { DEV_WORK } from "../devWork";
+import { HEMSIDOR_EXAMPLES } from "../hemsidorExamples";
 import { DEV_CASES, HEMSIDOR_CASES, devCasePath, hemsidorCasePath, pagePath } from "../paths";
 
 import { SITE_URL } from "../routes";
@@ -12,8 +15,6 @@ const cases = {
   venueflow: {
     sv: {
       title: "VenueFlow",
-      kicker: "Case / bokningssystem",
-      meta: "Laravel / PostgreSQL / multi-tenant booking",
       seoTitle: "VenueFlow case | Bokningssystem i Laravel | Alexander Åhman",
       seoDescription:
         "Case om VenueFlow: ett multi-tenant bokningssystem byggt i Laravel, Neon PostgreSQL och Alpine.js med RBAC, konfliktkontroll, visuell golvplan och publik gästbokning.",
@@ -42,8 +43,6 @@ const cases = {
     },
     en: {
       title: "VenueFlow",
-      kicker: "Case / booking system",
-      meta: "Laravel / PostgreSQL / multi-tenant booking",
       seoTitle: "VenueFlow case | Laravel booking system | Alexander Ahman",
       seoDescription:
         "Case study for VenueFlow: a multi-tenant booking system built with Laravel, Neon PostgreSQL, and Alpine.js, with RBAC, conflict checks, a visual floor plan, and public guest booking.",
@@ -74,8 +73,6 @@ const cases = {
   "fx-monitor": {
     sv: {
       title: "FX Monitor",
-      kicker: "Case / datapipeline",
-      meta: "React / TypeScript / Python / GitHub Actions",
       seoTitle: "FX Monitor case | Datapipeline och React-dashboard | Alexander Åhman",
       seoDescription:
         "Case om FX Monitor: React- och TypeScript-dashboard med Python-pipeline, ECB-data, statiska JSON-filer och GitHub Actions.",
@@ -106,8 +103,6 @@ const cases = {
     },
     en: {
       title: "FX Monitor",
-      kicker: "Case / data pipeline",
-      meta: "React / TypeScript / Python / GitHub Actions",
       seoTitle: "FX Monitor case | Data pipeline and React dashboard | Alexander Ahman",
       seoDescription:
         "Case study for FX Monitor: React and TypeScript dashboard with a Python pipeline, ECB data, static JSON files, and GitHub Actions.",
@@ -140,8 +135,6 @@ const cases = {
   fairway: {
     sv: {
       title: "Fairway",
-      kicker: "Case / golf scorecard",
-      meta: "Next.js / TypeScript / Claude API",
       seoTitle: "Fairway case | Golf scorecard med AI-coachning | Alexander Åhman",
       seoDescription:
         "Case om Fairway: en Next.js-app för golf med hål-för-hål-scorecard, statistik, screenshot-import via AI-vision och Claude-driven coachinganalys.",
@@ -159,7 +152,7 @@ const cases = {
         "Render för enkel deployment av en fullstack Next.js-app.",
       ],
       result:
-        "Projektet visar att jag kan bygga AI-integrationer på ett säkert och strukturerat sätt: rätt lager för rätt ansvar, utan att exponera känsliga nyckel eller returnera ovaliderad data.",
+        "Projektet visar att jag kan bygga AI-integrationer på ett säkert och strukturerat sätt: rätt lager för rätt ansvar, utan att exponera känsliga nycklar eller returnera ovaliderad data.",
       stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Anthropic SDK", "Zod", "WebGL", "Render"],
       href: "https://golf-scorecard-ok6r.onrender.com/",
       linkText: "Öppna Fairway",
@@ -171,8 +164,6 @@ const cases = {
     },
     en: {
       title: "Fairway",
-      kicker: "Case / golf scorecard",
-      meta: "Next.js / TypeScript / Claude API",
       seoTitle: "Fairway case | Golf scorecard with AI coaching | Alexander Ahman",
       seoDescription:
         "Case study for Fairway: a Next.js golf app with hole-by-hole scorecard, statistics, screenshot import via AI vision, and Claude-powered coaching analysis.",
@@ -204,8 +195,6 @@ const cases = {
   lordagsgolf: {
     sv: {
       title: "Lördagsgolf",
-      kicker: "Case / publik webb + adminpanel",
-      meta: "React / JWT-säkrad API / adminpanel",
       seoTitle: "Lördagsgolf case | React-frontend mot JWT-säkrad API | Alexander Åhman",
       seoDescription:
         "Case om Lördagsgolf: en React/Vite-frontend som konsumerar en egen JWT-säkrad ASP.NET Core-backend, med adminpanel för spelare, rundor och banor.",
@@ -235,8 +224,6 @@ const cases = {
     },
     en: {
       title: "Lördagsgolf",
-      kicker: "Case / public site + admin panel",
-      meta: "React / JWT-protected API / admin panel",
       seoTitle: "Lördagsgolf case | React frontend for a JWT-protected API | Alexander Ahman",
       seoDescription:
         "Case study for Lördagsgolf: a React/Vite frontend consuming a purpose-built, JWT-protected ASP.NET Core backend, with an admin panel for players, rounds, and courses.",
@@ -268,8 +255,6 @@ const cases = {
   kommunfotboll: {
     sv: {
       title: "Kommunfotbollen",
-      kicker: "Case / hyperlokal data-hub",
-      meta: "Next.js / Claude API / Supabase",
       seoTitle: "Kommunfotbollen case | Lokalfotboll med AI-extraktion | Alexander Åhman",
       seoDescription:
         "Case om Kommunfotbollen: en Next.js-app som samlar tabeller och matcher för kommunens fotbollslag och använder Claude för att läsa lokaltidningarnas matchreferat och extrahera målskyttar.",
@@ -302,8 +287,6 @@ const cases = {
     },
     en: {
       title: "Kommunfotbollen",
-      kicker: "Case / hyperlocal data hub",
-      meta: "Next.js / Claude API / Supabase",
       seoTitle: "Kommunfotbollen case | Local football with AI extraction | Alexander Ahman",
       seoDescription:
         "Case study for Kommunfotbollen: a Next.js app that aggregates standings and matches for a town's football teams and uses Claude to read local newspaper match reports and extract goal scorers.",
@@ -338,8 +321,6 @@ const cases = {
   kvitt: {
     sv: {
       title: "Kvitt",
-      kicker: "Case / delad utgiftsapp",
-      meta: "Laravel / Vue 3 / PostgreSQL",
       seoTitle: "Kvitt case | Delad utgiftsapp med skuldförenkling | Alexander Åhman",
       seoDescription:
         "Case om Kvitt: en Laravel- och Vue-app för att dela utlägg i grupp, med en girig skuldförenklingsalgoritm och atomärt skyddade påminnelser.",
@@ -368,8 +349,6 @@ const cases = {
     },
     en: {
       title: "Kvitt",
-      kicker: "Case / shared expense app",
-      meta: "Laravel / Vue 3 / PostgreSQL",
       seoTitle: "Kvitt case | Shared expense app with debt simplification | Alexander Ahman",
       seoDescription:
         "Case study for Kvitt: a Laravel and Vue app for splitting group expenses, with a greedy debt-simplification algorithm and atomically-protected reminders.",
@@ -400,8 +379,6 @@ const cases = {
   flagforge: {
     sv: {
       title: "FlagForge",
-      kicker: "Case / feature-flag-plattform",
-      meta: "Laravel / PostgreSQL / RBAC",
       seoTitle: "FlagForge case | Feature-flag-kontrollpanel med governance | Alexander Åhman",
       seoDescription:
         "Case om FlagForge: en Laravel-baserad feature-flag-plattform med RBAC, tvåpersonersgodkännande för kritiska flaggor och en omutlig audit-logg.",
@@ -434,8 +411,6 @@ const cases = {
     },
     en: {
       title: "FlagForge",
-      kicker: "Case / feature-flag platform",
-      meta: "Laravel / PostgreSQL / RBAC",
       seoTitle: "FlagForge case | Feature-flag control plane with governance | Alexander Ahman",
       seoDescription:
         "Case study for FlagForge: a Laravel-based feature-flag platform with RBAC, two-person approval for critical flags, and an immutable audit log.",
@@ -470,8 +445,6 @@ const cases = {
   "brod-och-deli": {
     sv: {
       title: "Bröd & Deli",
-      kicker: "Case / hemsida för lokalt bageri",
-      meta: "Next.js / statisk export / lokal SEO",
       seoTitle: "Bröd & Deli case | Hemsida för bageri i Västervik | Alexander Åhman",
       seoDescription:
         "Case om hemsidan för Mia’s Bröd & Deli på Allén i Västervik: sortiment i bilder, öppettider, karta och lokal SEO, byggd som en snabb statisk Next.js-sajt.",
@@ -500,8 +473,6 @@ const cases = {
     },
     en: {
       title: "Bröd & Deli",
-      kicker: "Case / website for a local bakery",
-      meta: "Next.js / static export / local SEO",
       seoTitle: "Bröd & Deli case | Website for a bakery in Västervik | Alexander Ahman",
       seoDescription:
         "Case study for the website of Mia’s Bröd & Deli in Västervik: the product range in photos, opening hours, a map, and local SEO, built as a fast static Next.js site.",
@@ -532,8 +503,6 @@ const cases = {
   "ankarsrums-jsk": {
     sv: {
       title: "Ankarsrums Jaktskytteklubb",
-      kicker: "Case / hemsida för förening",
-      meta: "Next.js / Postgres / adminläge",
       seoTitle: "Ankarsrums Jaktskytteklubb case | Hemsida för förening | Alexander Åhman",
       seoDescription:
         "Case om nya hemsidan för Ankarsrums Jaktskytteklubb utanför Ankarsrum: nyheter, kalender för banbokningar och ett adminläge där styrelsen uppdaterar själv, byggd i Next.js med Postgres.",
@@ -562,8 +531,6 @@ const cases = {
     },
     en: {
       title: "Ankarsrums Jaktskytteklubb",
-      kicker: "Case / website for a club",
-      meta: "Next.js / Postgres / admin mode",
       seoTitle: "Ankarsrums Jaktskytteklubb case | Website for a club | Alexander Ahman",
       seoDescription:
         "Case study for the new website of Ankarsrums Jaktskytteklubb, a shooting club near Ankarsrum: news, a calendar for range bookings, and an admin mode where the board updates content itself, built with Next.js and Postgres.",
@@ -669,100 +636,57 @@ export default function ProjectCase({ lang, slug, track }) {
     document.body
   );
 
+  // Öppningen visar redan den första skärmbilden. Kvitts två mobilbilder visas även i stort.
+  const shots = item.screenshots.some((shot) => shot.portrait) ? item.screenshots : item.screenshots.slice(1);
+  const view = { item, lang, shots, onOpenShot: setLightboxShot, lightbox };
+
   if (isHemsidor) {
+    const example = HEMSIDOR_EXAMPLES.find((e) => e.slug === slug);
     return (
       <>
         {meta}
-        <CaseView item={item} slug={slug} onOpenShot={setLightboxShot} lightbox={lightbox} />
+        <CaseView {...view} image={example.home} band={example.band}>
+          <EndCta
+            title="Vill du ha en hemsida som passar din verksamhet?"
+            text="Berätta vad du gör och vad kunderna behöver hitta. Jag återkommer med ett förslag på upplägg."
+            secondaryTo={pagePath("hemsidorPriser")}
+            secondaryLabel="Se paket och priser"
+          >
+            <Link className="hwLink" to={pagePath("hemsidorExempel")}>
+              Alla exempel
+            </Link>
+          </EndCta>
+        </CaseView>
       </>
     );
   }
 
+  const { hero, band } = DEV_WORK[slug];
+  const nextSlug = DEV_CASES[(DEV_CASES.indexOf(slug) + 1) % DEV_CASES.length];
+  const next = cases[nextSlug][lang] || cases[nextSlug].sv;
+  const isEn = lang === "en";
+
   return (
     <>
       {meta}
-
-      <section className="section fadeUp pageEditorial" style={{ borderTop: "none" }}>
-        <div className="container">
-          <div className="kicker">{item.kicker}</div>
-          <h1 className="h2 pageTitle" style={{ marginTop: 10 }}>
-            {item.title}
-          </h1>
-          <p className="caseMeta" style={{ marginTop: 12 }}>{item.meta}</p>
-          <p className="lede">{item.lede}</p>
-
-          <article className="selectedCase caseDetail">
-            <div className="caseScanGrid caseScanGridWide">
-              <div>
-                <span>{lang === "en" ? "Problem" : "Problem"}</span>
-                <p>{item.problem}</p>
-              </div>
-              <div>
-                <span>{lang === "en" ? "Solution" : "Lösning"}</span>
-                <p>{item.solution}</p>
-              </div>
-              <div>
-                <span>{lang === "en" ? "Technical decisions" : "Tekniska beslut"}</span>
-                <div className="detailList">
-                  {item.decisions.map((decision) => (
-                    <small key={decision}>{decision}</small>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <span>{lang === "en" ? "What it shows" : "Vad det visar"}</span>
-                <p>{item.result}</p>
-              </div>
-              <div className="caseStackBlock">
-                <span>{lang === "en" ? "Tech" : "Teknik"}</span>
-                <div className="projectStack">
-                  {item.stack.map((token) => (
-                    <span className="projectStackChip" key={token}>{token}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </article>
-
-          {item.screenshots?.length > 0 && (
-            <div className="caseScreenshots">
-              {item.screenshots.map((shot) => (
-                <button
-                  key={shot.src}
-                  type="button"
-                  className={`caseScreenshotThumb${shot.portrait ? " isPortrait" : ""}`}
-                  onClick={() => setLightboxShot(shot)}
-                  aria-label={lang === "en" ? `Enlarge screenshot: ${shot.alt}` : `Förstora skärmbild: ${shot.alt}`}
-                >
-                  <img src={shot.src} alt={shot.alt} loading="lazy" />
-                </button>
-              ))}
-            </div>
-          )}
-
-          {lightbox}
-
-          <div className="relatedStrip">
-            <p>{lang === "en" ? "Next" : "Nästa"}</p>
-            <div className="row">
-              <a className="textLink" href={item.href} target="_blank" rel="noreferrer">
-                {item.linkText}
-              </a>
-              {item.secondaryHref && (
-                <a className="textLink" href={item.secondaryHref} target="_blank" rel="noreferrer">
-                  {item.secondaryLinkText}
-                </a>
-              )}
-              <Link className="textLink" to={pagePath("devProjekt", lang)}>
-                {lang === "en" ? "All projects" : "Alla projekt"}
-              </Link>
-              <Link className="textLink" to={pagePath("devKontakt", lang)}>
-                {lang === "en" ? "Contact" : "Kontakt"}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CaseView {...view} image={{ src: hero.src, alt: item.screenshots[0].alt }} band={band}>
+        <EndCta
+          title={isEn ? "Do you need something similar?" : "Behöver ni något liknande?"}
+          text={
+            isEn
+              ? "Send the current state, goal, and what is unclear. I will respond with a concrete first step."
+              : "Skicka nuläge, mål och det som är oklart. Jag återkommer med ett konkret första steg."
+          }
+          primaryTo={pagePath("devKontakt", lang)}
+          primaryLabel={isEn ? "Contact me" : "Kontakta mig"}
+          secondaryTo={pagePath("devProjekt", lang)}
+          secondaryLabel={isEn ? "All projects" : "Alla projekt"}
+        >
+          <Link className="hwLink" to={devCasePath(nextSlug, lang)}>
+            {isEn ? "Next project" : "Nästa projekt"}: {next.title}
+          </Link>
+        </EndCta>
+      </CaseView>
     </>
   );
 }

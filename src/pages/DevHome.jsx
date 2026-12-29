@@ -1,290 +1,177 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../Seo";
+import Faq from "../components/hemsidor/Faq";
+import EndCta from "../components/hemsidor/EndCta";
+import { DEV_WORK } from "../devWork";
 import { devCasePath, pagePath } from "../paths";
 
 import { SITE_URL } from "../routes";
 const BOOKING_URL = import.meta.env.VITE_BOOKING_URL || "";
 
-// Startsidan för utvecklarspåret: hero och utvalda case (tidigare Home) och
-// tjänsterna (tidigare Services).
+// Startsidan för utvecklarspåret. Samma formspråk som /hemsidor (hemsidor.css),
+// med startsidans gröna färg via .hwDev i TrackLayout.
 const copy = {
   sv: {
-    kicker: "Alexander Åhman / systemutvecklare i Västervik",
-    headline: "Systemutvecklare som bygger webbappar och automation som fungerar på riktigt.",
-    lede: [
-      "Jag är fullstackutvecklare i Västervik och hjälper team att gå från rörigt problem till körbar produkt: datamodell, API, gränssnitt, automation och driftsättning.",
-      "Du anlitar mig när du behöver någon som förstår nuläget snabbt, fattar rimliga tekniska beslut och bygger första versionen utan att tappa kvaliteten.",
-    ],
+    headline: "Systemutvecklare och konsult som bygger webbappar och automation.",
+    lede:
+      "Jag är fullstackutvecklare i Västervik. Du kan anlita mig som konsult för ett avgränsat projekt eller som förstärkning i teamet, på plats i närområdet eller på distans.",
+    heroAlt: "Bokningssidan för Golfbaren, en demoverksamhet i bokningssystemet VenueFlow",
     ctaPrimary: "Kontakta mig",
     ctaSecondary: "Se projekt",
     ctaBook: "Boka första samtal",
-    badges: ["React", "Laravel", "TypeScript", "Python", "PostgreSQL", "CI/CD"],
-    availabilityTitle: "Produktnära systemutvecklare",
-    availabilityText: "Jag bygger användbara digitala flöden med praktiskt ansvar från problemförståelse till fungerande produkt.",
-    heroMeta: [
-      ["mode", "fullstack / produktnära"],
-      ["base", "Västervik, remote"],
-      ["focus", "webbappar, AI, automation"],
-    ],
-
-    checklist: [
-      "Bygger från databas och API till användbart gränssnitt",
-      "Hittar risker innan de blir dyra",
-      "Dokumenterar beslut så teamet kan fortsätta",
-      "Prioriterar det som får lösningen i händerna på användare",
-    ],
-    selectedKicker: "Utvalda projekt",
-    selectedTitle: "Tre projekt som visar hur jag tänker när det ska bli mer än en snygg vy.",
-    caseLabels: {
-      problem: "Problem",
-      solution: "Lösning",
-      stack: "Teknik",
-      signal: "Visar om mig",
-    },
-    selectedWork: [
+    workTitle: "System jag har byggt",
+    work: [
       {
-        index: "01",
-        title: "Fairway",
-        meta: "golf scorecard / Next.js / Claude API",
-        problem: "Golfare som vill förbättra sig har ingen data att agera på efter en runda på papper. De behöver ett sätt att logga hål för hål och få konkret återkoppling.",
-        solution: "En fullstack Next.js-app med hål-för-hål-scorecard, localStorage-lagring, statistikdiagram, screenshot-import via AI-vision och Claude-driven coachinganalys per runda.",
-        stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Anthropic SDK", "Zod", "Render"],
-        signal: "Jag kan bygga säkra AI-integrationer med rätt ansvarsfördelning: nyckel på servern, validerad data, ett gränssnitt som fungerar på banan.",
-        slug: "fairway",
+        slug: "venueflow",
+        title: "VenueFlow, ett bokningssystem",
+        facts: [
+          ["Gästen", "Bokar aktivitet och tid utan att skapa konto."],
+          ["Reglerna", "Servern stoppar bokningar som krockar, och varje roll ser bara sitt."],
+          ["Personalen", "Ser på golvplanen vad som är ledigt och flyttar bokningar."],
+        ],
+        alt: "Personalens golvplan i VenueFlow, där bord och banor är färgade efter beläggning",
+        href: "https://venueflow-wjh1.onrender.com/",
       },
       {
-        index: "02",
-        title: "FX Monitor",
-        meta: "data pipeline / static delivery",
-        problem: "Växelkurser behöver följas över tid med jämförelser, KPI:er och riskindikatorer utan tung backenddrift.",
-        solution: "En monorepo med React/TypeScript-frontend och Python-pipeline som hämtar ECB-data, publicerar statiska JSON-filer och uppdateras via GitHub Actions.",
-        stack: ["React", "TypeScript", "Vitest", "Python", "pytest", "ruff", "Chart.js", "GitHub Actions"],
-        signal: "Jag gillar när drift, data och gränssnitt möts i en lösning som är enkel att förstå och billig att köra.",
         slug: "fx-monitor",
+        title: "FX Monitor, valutakurser som uppdaterar sig själva",
+        text: "Ett Python-flöde hämtar kurser från ECB och publicerar dem enligt schema. Gränssnittet är byggt i React och TypeScript, och lösningen behöver ingen egen server.",
+        alt: "FX Monitor med nyckeltal och kurshistorik för euro mot svenska kronor",
+        href: "https://fx-monitor-tlpr.onrender.com",
       },
       {
-        index: "03",
-        title: "Lördagsgolf",
-        meta: "public site / information flow",
-        problem: "Besökare behöver snabbt förstå bana, upplägg och kontaktvägar utan att gräva i text eller tappa tempo i mobilen.",
-        solution: "En React/Vite-SPA med tydlig informationshierarki, responsiva vyer och fokuserade CTA:er för ett enkelt publikt flöde.",
-        stack: ["React", "Vite", "JSX", "React Router", "Tailwind", "ESLint"],
-        signal: "Jag kan göra innehåll konkret, snabbt att scanna och tekniskt lätt att vidareutveckla.",
-        slug: "lordagsgolf",
+        slug: "fairway",
+        title: "Fairway, golfstatistik med AI",
+        text: "Golfaren loggar rundan hål för hål eller läser in en skärmbild. AI:n ger förslag på vad som är värt att träna på, och API-nyckeln stannar på servern.",
+        alt: "Statistiksidan i Fairway med snittscore och resultat över tid",
+        href: "https://golf-scorecard-ok6r.onrender.com/",
       },
     ],
-    workCta: "Se fler detaljer",
-    servicesKicker: "Tjänster",
-    servicesTitle: "Jag hjälper där produkt, kod och verklighet möts",
-    servicesLede:
-      "Jag tar uppdrag där det behövs någon som kan förstå problemet, välja rimlig teknisk riktning och bygga en version som faktiskt går att använda.",
-    serviceLabels: {
-      context: "När det passar",
-      output: "Vad du får",
-      stack: "Typisk teknik",
-    },
+    readCase: "Läs caset",
+    openApp: "Öppna appen",
+    allWork: "Se alla projekt",
+    servicesTitle: "Det här kan jag bygga åt er",
     services: [
-      {
-        index: "01",
-        title: "Webbappar och gränssnitt",
-        meta: "frontend / UX / produktflöden",
-        context: "När en idé, intern vy eller publik tjänst behöver bli snabb, begriplig och möjlig att vidareutveckla.",
-        output: "React-baserade vyer, komponentstruktur, routing, formulär, tillstånd, responsivitet och UI som är byggt för riktiga användarflöden.",
-        stack: ["React", "TypeScript", "JavaScript", "Vite", "React Router", "CSS"],
-      },
-      {
-        index: "02",
-        title: "Backend, API och affärslogik",
-        meta: "server / data / regler",
-        context: "När systemet behöver hantera bokningar, roller, validering, integrationer eller andra regler som inte får bli lösa trådar.",
-        output: "API:er, datamodeller, behörighet, validering, adminflöden och backendkod som går att testa och förvalta.",
-        stack: ["Laravel", "PHP", "PostgreSQL", "SQL", "Policies", "Mailables"],
-      },
-      {
-        index: "03",
-        title: "Dataflöden och automation",
-        meta: "pipelines / CI / statisk leverans",
-        context: "När data ska hämtas, bearbetas, publiceras eller visualiseras utan att göra driften onödigt tung.",
-        output: "Datapipelines, schemalagda uppdateringar, statiska JSON-flöden, testbar bearbetning och dashboards.",
-        stack: ["Python", "GitHub Actions", "pytest", "ruff", "JSON", "Chart.js"],
-      },
-      {
-        index: "04",
-        title: "Teknisk riktning och uppstart",
-        meta: "audit / planning / execution",
-        context: "När du vet vad du vill uppnå men behöver få ner det till rätt första bygge, teknikval och prioritering.",
-        output: "Genomgång av nuläge, risker, systemskiss, prioriterad backlog och en konkret plan för vad som bör byggas först.",
-        stack: ["Systemskiss", "Datamodell", "API-plan", "Roadmap", "Risklista"],
-      },
+      ["Webbappar och gränssnitt", "Interna verktyg och publika tjänster som är snabba, begripliga och går att bygga vidare på. Oftast i React och TypeScript."],
+      ["Backend, API och affärslogik", "Datamodeller, behörigheter, bokningar och integrationer som går att testa och förvalta. Oftast i Laravel och PostgreSQL."],
+      ["Dataflöden och automation", "Data som hämtas, bearbetas och publiceras enligt schema, utan onödigt tung drift. Oftast i Python och GitHub Actions."],
     ],
-    howKicker: "Så jobbar jag",
-    howTitle: "Jag arbetar nära problemet, inte bara briefen.",
-    howIntro:
-      "Min process är ganska rak: förstå vad som faktiskt ska hända i verksamheten, skissa systemet runt det och bygga i steg som går att testa tidigt.",
+    consultingTitle: "Så kan ni anlita mig som konsult",
+    consultingLede:
+      "Jag har eget företag och är godkänd för F-skatt. Ni pratar direkt med den som gör jobbet, och vi bestämmer omfattning och pris innan jag börjar.",
+    consulting: [
+      ["Avgränsat projekt", "Ni har något som ska byggas: en webbapp, ett internt verktyg, en integration eller en automation. Jag tar det från behov till driftsatt lösning."],
+      ["Förstärkning i teamet", "Ni har redan utvecklare men behöver mer kapacitet. Jag arbetar i er kodbas och på ert sätt, i både frontend och backend."],
+      ["Teknisk genomgång", "Ni vill ha en andra åsikt om ett befintligt system eller en idé. Ni får risker, prioriteringar och ett förslag på nästa steg."],
+    ],
+    howTitle: "Så jobbar jag",
     how: [
-      ["01 / Läs nuläget", "Jag börjar med användarflöde, datakällor, begränsningar och vad som redan finns. Det sparar tid senare."],
-      ["02 / Gör det körbart", "Jag prioriterar en version som fungerar på riktigt framför en stor plan som aldrig möter användare."],
-      ["03 / Skriv för nästa person", "Kod, namn, struktur och små anteckningar ska göra det lätt för mig eller någon annan att fortsätta."],
-      ["04 / Var tydlig med tradeoffs", "Jag säger vad som är snabbt, vad som är robust och vad som behöver vänta. Det gör beslut enklare."],
+      ["Läs nuläget", "Jag börjar med användarflöde, datakällor, begränsningar och vad som redan finns. Det sparar tid senare."],
+      ["Gör det körbart", "Jag prioriterar en version som fungerar på riktigt framför en stor plan som aldrig möter användare."],
+      ["Skriv för nästa person", "Kod, namn, struktur och små anteckningar ska göra det lätt för mig eller någon annan att fortsätta."],
+      ["Var tydlig med tradeoffs", "Jag säger vad som är snabbt, vad som är robust och vad som behöver vänta. Det gör beslut enklare."],
     ],
-    linksKicker: "Läs vidare",
-    linksTitle: "Utforska fler sidor",
-    links: [
-      ["Se case", "devProjekt"],
-      ["Läs om Alex", "devOm"],
-      ["Starta dialog", "devKontakt"],
+    faqTitle: "Vanliga frågor om konsultuppdrag",
+    faq: [
+      ["Tar du uppdrag utanför Västervik?", "Ja. Jag utgår från Västervik och kan arbeta på plats i trakten, till exempel i Vimmerby, Oskarshamn och Kalmar. På distans tar jag uppdrag i hela Sverige."],
+      ["Vilken teknik arbetar du med?", "Mest React och TypeScript i frontend, Laravel och PHP i backend, PostgreSQL för data och Python för dataflöden och automation."],
+      ["Är du IT-konsult för support och drift också?", "Nej, jag är konsult inom systemutveckling. Jag bygger och vidareutvecklar system, men tar inte hand om datorer, nätverk eller användarsupport."],
+      ["Kan du ta över ett system som någon annan har byggt?", "Ofta, ja. Jag börjar med att gå igenom koden och hur systemet körs, och säger sedan vad som är rimligt att göra."],
     ],
-    finalTitle: "Behöver du en utvecklare som bygger på riktigt?",
+    finalTitle: "Behöver ni en systemutvecklare på konsultbasis?",
     finalText:
       "Skicka ett meddelande med nuläge, mål och vad som skaver. Jag återkommer med ett konkret nästa steg.",
+    about: "Läs om mig",
   },
 
   en: {
-    kicker: "Alexander Åhman / software developer",
-    headline: "Software developer building practical web apps and automations.",
-    lede: [
-      "I am a full-stack developer in Västervik helping teams move from messy problem to running product: data model, API, interface, automation, and deployment.",
-      "You bring me in when you need someone who understands the current state quickly, makes reasonable technical decisions, and ships the first version without losing quality.",
-    ],
+    headline: "Software developer and consultant building web apps and automations.",
+    lede:
+      "I am a full-stack developer in Västervik, Sweden. You can hire me as a consultant for a defined project or as an extra developer on your team, on site in the area or remotely.",
+    heroAlt: "Booking page for Golfbaren, a demo venue in the VenueFlow booking system",
     ctaPrimary: "Contact me",
     ctaSecondary: "View projects",
     ctaBook: "Book intro call",
-    badges: ["React", "Laravel", "TypeScript", "Python", "PostgreSQL", "CI/CD"],
-    availabilityTitle: "Product-minded software developer",
-    availabilityText: "I build useful digital workflows with practical ownership from problem understanding to working product.",
-    heroMeta: [
-      ["mode", "full-stack / product-minded"],
-      ["base", "Västervik, remote"],
-      ["focus", "web apps, AI, automation"],
-    ],
-    checklist: [
-      "Builds from database and API to usable interface",
-      "Finds risks before they become expensive",
-      "Documents decisions so the team can continue",
-      "Prioritizes what gets the solution in front of users",
-    ],
-    selectedKicker: "Selected work",
-    selectedTitle: "Three projects that show how I think when the job is more than a good-looking view.",
-    caseLabels: {
-      problem: "Problem",
-      solution: "Solution",
-      stack: "Tech",
-      signal: "Shows about me",
-    },
-    selectedWork: [
+    workTitle: "Systems I have built",
+    work: [
       {
-        index: "01",
-        title: "Fairway",
-        meta: "golf scorecard / Next.js / Claude API",
-        problem: "Golfers who want to improve have no data to act on after a paper round. They need a way to log hole by hole and get concrete feedback on what cost strokes.",
-        solution: "A full-stack Next.js app with hole-by-hole scorecard, localStorage persistence, statistics charts, screenshot import via AI vision, and Claude-powered coaching analysis per round.",
-        stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Anthropic SDK", "Zod", "Render"],
-        signal: "I can build secure AI integrations with the right separation of concerns: key server-side, validated data, an interface that works on the course.",
-        slug: "fairway",
+        slug: "venueflow",
+        title: "VenueFlow, a booking system",
+        facts: [
+          ["The guest", "Books an activity and a time without creating an account."],
+          ["The rules", "The server stops conflicting bookings, and each role only sees its own part."],
+          ["The staff", "See what is free on the floor plan and move bookings."],
+        ],
+        alt: "Staff floor plan in VenueFlow, with tables and lanes colored by occupancy",
+        href: "https://venueflow-wjh1.onrender.com/",
       },
       {
-        index: "02",
-        title: "FX Monitor",
-        meta: "data pipeline / static delivery",
-        problem: "Exchange rates need comparison, KPIs, and risk indicators over time without heavy backend operations.",
-        solution: "A monorepo with a React/TypeScript frontend and Python pipeline that fetches ECB data, publishes static JSON, and updates through GitHub Actions.",
-        stack: ["React", "TypeScript", "Vitest", "Python", "pytest", "ruff", "Chart.js", "GitHub Actions"],
-        signal: "I like solutions where operations, data, and interface meet in something simple to reason about and cheap to run.",
         slug: "fx-monitor",
+        title: "FX Monitor, exchange rates that update themselves",
+        text: "A Python pipeline fetches rates from the ECB and publishes them on a schedule. The interface is built in React and TypeScript, and the solution needs no server of its own.",
+        alt: "FX Monitor with key figures and rate history for euro against Swedish krona",
+        href: "https://fx-monitor-tlpr.onrender.com",
       },
       {
-        index: "03",
-        title: "Lördagsgolf",
-        meta: "public site / information flow",
-        problem: "Visitors need to understand the course, setup, and contact paths quickly without digging through text or losing pace on mobile.",
-        solution: "A React/Vite SPA with clear information hierarchy, responsive views, and focused CTAs for a simple public flow.",
-        stack: ["React", "Vite", "JSX", "React Router", "Tailwind", "ESLint"],
-        signal: "I can make content concrete, easy to scan, and technically easy to keep evolving.",
-        slug: "lordagsgolf",
+        slug: "fairway",
+        title: "Fairway, golf statistics with AI",
+        text: "Golfers log the round hole by hole or import a screenshot. The AI suggests what is worth practicing, and the API key stays on the server.",
+        alt: "Statistics page in Fairway with average score and results over time",
+        href: "https://golf-scorecard-ok6r.onrender.com/",
       },
     ],
-    workCta: "View details",
-    servicesKicker: "Services",
-    servicesTitle: "I help where product, code, and reality meet",
-    servicesLede:
-      "I take on work where someone needs to understand the problem, choose a reasonable technical direction, and build a version people can actually use.",
-    serviceLabels: {
-      context: "When it fits",
-      output: "What you get",
-      stack: "Typical tech",
-    },
+    readCase: "Read the case",
+    openApp: "Open the app",
+    allWork: "View all projects",
+    servicesTitle: "What I can build for you",
     services: [
-      {
-        index: "01",
-        title: "Web apps and interfaces",
-        meta: "frontend / UX / product flows",
-        context: "When an idea, internal view, or public service needs to become fast, understandable, and possible to keep evolving.",
-        output: "React-based views, component structure, routing, forms, state, responsiveness, and UI built for real user flows.",
-        stack: ["React", "TypeScript", "JavaScript", "Vite", "React Router", "CSS"],
-      },
-      {
-        index: "02",
-        title: "Backend, API, and business logic",
-        meta: "server / data / rules",
-        context: "When the system needs to handle bookings, roles, validation, integrations, or other rules that cannot become loose ends.",
-        output: "APIs, data models, permissions, validation, admin flows, and backend code that can be tested and maintained.",
-        stack: ["Laravel", "PHP", "PostgreSQL", "SQL", "Policies", "Mailables"],
-      },
-      {
-        index: "03",
-        title: "Data flows and automation",
-        meta: "pipelines / CI / static delivery",
-        context: "When data needs to be fetched, processed, published, or visualized without making operations unnecessarily heavy.",
-        output: "Data pipelines, scheduled updates, static JSON flows, testable processing, and dashboards.",
-        stack: ["Python", "GitHub Actions", "pytest", "ruff", "JSON", "Chart.js"],
-      },
-      {
-        index: "04",
-        title: "Technical direction and ramp-up",
-        meta: "audit / planning / execution",
-        context: "When you know what you want to achieve but need to turn it into the right first build, technical choices, and priorities.",
-        output: "Current-state review, risks, system sketch, prioritized backlog, and a concrete plan for what should be built first.",
-        stack: ["System sketch", "Data model", "API plan", "Roadmap", "Risk list"],
-      },
+      ["Web apps and interfaces", "Internal tools and public services that are fast, clear, and possible to keep building on. Usually in React and TypeScript."],
+      ["Backend, API, and business logic", "Data models, permissions, bookings, and integrations that can be tested and maintained. Usually in Laravel and PostgreSQL."],
+      ["Data flows and automation", "Data that is fetched, processed, and published on a schedule, without heavy operations. Usually in Python and GitHub Actions."],
     ],
-    howKicker: "How I work",
-    howTitle: "I work close to the problem, not just the brief.",
-    howIntro:
-      "My process is direct: understand what actually needs to happen in the business, sketch the system around it, and build in steps that can be tested early.",
+    consultingTitle: "How you can hire me as a consultant",
+    consultingLede:
+      "I run my own business and am approved for Swedish F-tax. You talk directly to the person doing the work, and we agree on scope and price before I start.",
+    consulting: [
+      ["Defined project", "You have something to build: a web app, an internal tool, an integration, or an automation. I take it from need to deployed solution."],
+      ["Extra developer on your team", "You already have developers but need more capacity. I work in your codebase and in your way of working, across frontend and backend."],
+      ["Technical review", "You want a second opinion on an existing system or an idea. You get risks, priorities, and a proposed next step."],
+    ],
+    howTitle: "How I work",
     how: [
-      ["01 / Read the current state", "I start with user flows, data sources, constraints, and what already exists. It saves time later."],
-      ["02 / Make it runnable", "I prioritize a version that works for real over a large plan that never meets users."],
-      ["03 / Write for the next person", "Code, names, structure, and small notes should make it easy for me or someone else to continue."],
-      ["04 / Be clear about tradeoffs", "I say what is fast, what is robust, and what needs to wait. That makes decisions easier."],
+      ["Read the current state", "I start with user flows, data sources, constraints, and what already exists. It saves time later."],
+      ["Make it runnable", "I prioritize a version that works for real over a large plan that never meets users."],
+      ["Write for the next person", "Code, names, structure, and small notes should make it easy for me or someone else to continue."],
+      ["Be clear about tradeoffs", "I say what is fast, what is robust, and what needs to wait. That makes decisions easier."],
     ],
-    linksKicker: "Continue",
-    linksTitle: "Explore more pages",
-    links: [
-      ["Projects", "devProjekt"],
-      ["About", "devOm"],
-      ["Contact", "devKontakt"],
+    faqTitle: "Common questions about consulting",
+    faq: [
+      ["Do you take work outside Västervik?", "Yes. I am based in Västervik and can work on site in the area, for example in Vimmerby, Oskarshamn, and Kalmar. Remotely, I take work across Sweden."],
+      ["What technology do you work with?", "Mostly React and TypeScript in the frontend, Laravel and PHP in the backend, PostgreSQL for data, and Python for data flows and automation."],
+      ["Do you also handle IT support and operations?", "No, I consult in software development. I build and improve systems, but do not look after computers, networks, or user support."],
+      ["Can you take over a system someone else built?", "Often, yes. I start by going through the code and how the system runs, then tell you what is reasonable to do."],
     ],
-    finalTitle: "Need a developer who builds for real?",
+    finalTitle: "Need a software developer on a consulting basis?",
     finalText: "Send a message with your current state, goal, and what is getting in the way. I will respond with a concrete next step.",
+    about: "Read about me",
   },
 };
 
 export default function DevHome({ lang }) {
   const t = copy[lang] || copy.sv;
-  const hasBooking = Boolean(BOOKING_URL);
 
   const pathname = pagePath("dev", lang);
 
   const seoTitle =
     lang === "en"
-      ? "Software developer in Västervik – full-stack, React, Laravel | Alexander Ahman"
-      : "Systemutvecklare i Västervik – fullstack, React, Laravel | Alexander Åhman";
+      ? "Software developer and consultant in Västervik | Alexander Ahman"
+      : "Systemutvecklare och konsult i Västervik | Alexander Åhman";
 
   const seoDescription =
     lang === "en"
-      ? "Full-stack developer in Västervik building web apps, APIs, databases, and product-facing systems with React, Laravel, and PostgreSQL, on site or remote."
-      : "Fullstackutvecklare och webbutvecklare i Västervik: React- och Laravel-webbappar, API:er, PostgreSQL, dataflöden och teknisk uppstart för företag och team, på plats eller remote.";
+      ? "Hire a software developer in Västervik as a consultant: web apps, APIs, integrations, and automation with React, Laravel, and Python. On site or remote."
+      : "Anlita en systemutvecklare i Västervik som konsult: webbappar, API:er, integrationer och automation med React, Laravel och Python. På plats eller på distans.";
 
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -292,7 +179,7 @@ export default function DevHome({ lang }) {
     name: "Alexander Åhman",
     alternateName: "Alex Ahman",
     url: SITE_URL,
-    jobTitle: lang === "en" ? "Software Developer" : "Systemutvecklare",
+    jobTitle: lang === "en" ? "Software Developer and Consultant" : "Systemutvecklare och konsult",
     homeLocation: {
       "@type": "Place",
       name: "Västervik, Sweden",
@@ -307,14 +194,14 @@ export default function DevHome({ lang }) {
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: lang === "en" ? "Full-stack development services" : "Fullstacktjänster",
-    itemListElement: t.services.map((item, index) => ({
+    name: lang === "en" ? "Software development consulting" : "Konsulttjänster inom systemutveckling",
+    itemListElement: t.services.map(([name, description], index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
         "@type": "Service",
-        name: item.title,
-        description: item.output,
+        name,
+        description,
         provider: {
           "@type": "Person",
           name: "Alexander Åhman",
@@ -340,280 +227,141 @@ export default function DevHome({ lang }) {
         siteUrl={SITE_URL}
       />
 
-      <section className="hero homeHero portfolioRebuildHero boldPortfolioHero">
-        <div className="container">
-          <div className="homeHeroPanel homeHeroRebuild workbenchHero boldHeroCanvas fadeUp" data-parallax="hero">
-            <div className="heroAmbient" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="workbenchTopline" aria-hidden="true">
-              <span>alexahman.se</span>
-              <span>systems / automations / product UI</span>
-            </div>
-            <div className="boldNameRail" aria-hidden="true">Alexander Åhman</div>
-            <div className="homeHeroGrid workbenchGrid boldHeroGrid">
-              <div className="homeHeroCopy homeHeroCommand workbenchCopy boldHeroCopy">
-                <div className="kicker heroKicker">{t.kicker}</div>
-                <h1 className="h1 homeHeadline workbenchHeadline">{t.headline}</h1>
-                {t.lede.map((paragraph) => (
-                  <p className="lede heroLede" key={paragraph}>
-                    {paragraph}
-                  </p>
-                ))}
-
-                <div className="row heroActions" style={{ marginTop: 16 }}>
-                  <Link className="btn heroPrimary" to={pagePath("devKontakt", lang)}>
-                    {t.ctaPrimary}
-                  </Link>
-                  <Link className="btn btn-outline heroSecondary" to={pagePath("devProjekt", lang)}>
-                    {t.ctaSecondary}
-                  </Link>
-                </div>
-
-                <div className="badges homeBadges workbenchBadges">
-                  {t.badges.map((badge) => (
-                    <span className="badge" key={badge}>
-                      {badge}
-                    </span>
-                  ))}
-                </div>
+      <section className="hwHero">
+        <div className="hwInner">
+          <h1>{t.headline}</h1>
+          <div className="hwHeroRow">
+            <div className="hwHeroText">
+              <p>{t.lede}</p>
+              <div className="hwActions">
+                <Link className="hwBtn isWarm" to={pagePath("devKontakt", lang)}>
+                  {t.ctaPrimary}
+                </Link>
+                <Link className="hwBtn isLine" to="#projekt">
+                  {t.ctaSecondary}
+                </Link>
               </div>
-
-              <div className="boldPortraitStack">
-                <figure className="boldPortraitCard">
-                  <img src="/Alex-680.jpg" alt="Alexander Åhman" />
-                  <figcaption>
-                    <span>{lang === "en" ? "Based in Västervik" : "Bas i Västervik"}</span>
-                    <strong>{lang === "en" ? "Building useful systems" : "Bygger användbara system"}</strong>
-                  </figcaption>
-                </figure>
-                <div className="boldBuildStrip" aria-hidden="true">
-                  <span>01 problem</span>
-                  <span>02 model</span>
-                  <span>03 interface</span>
-                  <span>04 ship</span>
-                </div>
-              </div>
-
-              <aside className="homeSignalCard homeHeroConsole workbenchConsole boldSignalPanel">
-                <div className="terminalHeader" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="consoleEyebrow" aria-hidden="true">
-                  <span>profile.ready</span>
-                  <span>vastervik / remote</span>
-                </div>
-                <div className="kicker">{t.availabilityTitle}</div>
-                <p style={{ marginTop: 12 }}>{t.availabilityText}</p>
-
-                <div className="systemMap" aria-hidden="true">
-                  <span className="systemNode systemNodeData">Data</span>
-                  <span className="systemLine systemLineOne" />
-                  <span className="systemNode systemNodeApi">API</span>
-                  <span className="systemLine systemLineTwo" />
-                  <span className="systemNode systemNodeUi">UI</span>
-                  <span className="systemLine systemLineThree" />
-                  <span className="systemNode systemNodeOps">Ops</span>
-                </div>
-
-                <dl className="homeMetaList">
-                  {t.heroMeta.map(([label, value]) => (
-                    <div className="homeMetaRow" key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className="homeChecklist">
-                  {t.checklist.map((item) => (
-                    <div key={item} className="homeChecklistItem">
-                      {item}
-                    </div>
-                  ))}
-                </div>
-                <div className="heroSystemStrip" aria-hidden="true">
-                  <span>API</span>
-                  <span>UI</span>
-                  <span>DATA</span>
-                  <span>AUTO</span>
-                </div>
-              </aside>
+            </div>
+            <div className="hwHeroShot">
+              <img src="/projects/venueflow/landing.webp" alt={t.heroAlt} width="1280" height="900" fetchpriority="high" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section homeWorkSection">
-        <div className="container">
-          <div className="sectionIntroLine">
-            <div>
-              <div className="kicker">{t.selectedKicker}</div>
-              <h2 className="h2 homeSectionTitle" style={{ marginTop: 10 }}>
-                {t.selectedTitle}
-              </h2>
-            </div>
-            <Link className="textLink" to={pagePath("devProjekt", lang)}>
-              {t.workCta}
-            </Link>
-          </div>
-
-          <div className="selectedWorkList boldProofGrid">
-            {t.selectedWork.map((item) => (
-              <article className="selectedCase selectedCaseRebuild proofCard boldProofCard" key={item.title}>
-                <header className="selectedCaseHeader">
-                  <span className="caseIndex">{item.index}</span>
+      <section id="projekt" aria-labelledby="projekt-rubrik">
+        {t.work.map((item, index) => {
+          const { band, list: image } = DEV_WORK[item.slug];
+          return (
+            <article className={`hwWork ${band}`} key={item.slug}>
+              <div className="hwInner">
+                {index === 0 ? (
+                  <h2 className="hwWorksTitle" id="projekt-rubrik">
+                    {t.workTitle}
+                  </h2>
+                ) : null}
+                <div className="hwWorkRow">
+                  <Link className="hwWorkShot" to={devCasePath(item.slug, lang)} tabIndex={-1}>
+                    <img src={image.src} alt={item.alt} width={image.width} height={image.height} loading="lazy" />
+                  </Link>
                   <div>
-                    <p className="caseMeta">{item.meta}</p>
                     <h3>{item.title}</h3>
-                  </div>
-                  <Link className="textLink selectedCaseLink" to={devCasePath(item.slug, lang)}>
-                    {lang === "en" ? "Read case" : "Läs case"}
-                  </Link>
-                </header>
-
-                <div className="proofRail" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-
-                <div className="caseScanGrid">
-                  <div>
-                    <span>{t.caseLabels.problem}</span>
-                    <p>{item.problem}</p>
-                  </div>
-                  <div>
-                    <span>{t.caseLabels.solution}</span>
-                    <p>{item.solution}</p>
-                  </div>
-                  <div>
-                    <span>{t.caseLabels.signal}</span>
-                    <p>{item.signal}</p>
-                  </div>
-                  <div className="caseStackBlock">
-                    <span>{t.caseLabels.stack}</span>
-                    <div className="projectStack">
-                      {item.stack.map((token) => (
-                        <span className="projectStackChip" key={`${item.title}-${token}`}>
-                          {token}
-                        </span>
-                      ))}
+                    {item.facts ? (
+                      <dl className="hwFacts">
+                        {item.facts.map(([term, text]) => (
+                          <div key={term}>
+                            <dt>{term}</dt>
+                            <dd>{text}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : (
+                      <p>{item.text}</p>
+                    )}
+                    <div className="hwWorkLinks">
+                      <Link className="hwLink" to={devCasePath(item.slug, lang)} aria-label={`${t.readCase}: ${item.title}`}>
+                        {t.readCase}
+                      </Link>
+                      <a className="hwLink" href={item.href} target="_blank" rel="noreferrer" aria-label={`${t.openApp}: ${item.title}`}>
+                        {t.openApp}
+                      </a>
                     </div>
                   </div>
                 </div>
-              </article>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <section className="hwBlock">
+        <div className="hwInner">
+          <h2>{t.servicesTitle}</h2>
+          <ul className="hwRows">
+            {t.services.map(([title, text]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+          <Link className="hwBtn isDark hwAllWork" to={pagePath("devProjekt", lang)}>
+            {t.allWork}
+          </Link>
         </div>
       </section>
 
-      <section className="section pageEditorial">
-        <div className="container">
-          <div className="kicker">{t.servicesKicker}</div>
-          <h2 className="h2 homeSectionTitle" style={{ marginTop: 10 }}>
-            {t.servicesTitle}
-          </h2>
-          <p className="lede">{t.servicesLede}</p>
-
-          <div className="serviceList">
-            {t.services.map((item) => (
-              <article className="serviceRow" key={item.title}>
-                <div className="serviceRowHeader">
-                  <span className="caseIndex">{item.index}</span>
-                  <div>
-                    <p className="caseMeta">{item.meta}</p>
-                    <h2>{item.title}</h2>
-                  </div>
-                </div>
-                <div className="serviceRowBody">
-                  <div>
-                    <span>{t.serviceLabels.context}</span>
-                    <p>{item.context}</p>
-                  </div>
-                  <div>
-                    <span>{t.serviceLabels.output}</span>
-                    <p>{item.output}</p>
-                  </div>
-                  <div className="caseStackBlock">
-                    <span>{t.serviceLabels.stack}</span>
-                    <div className="projectStack">
-                      {item.stack.map((token) => (
-                        <span className="projectStackChip" key={`${item.title}-${token}`}>
-                          {token}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section homeProcessSection processWorkbench">
-        <div className="container">
-          <div className="howWorkShell">
-            <div>
-              <div className="kicker">{t.howKicker}</div>
-              <h2 className="h2 homeSectionTitle" style={{ marginTop: 10 }}>
-                {t.howTitle}
-              </h2>
-              <p className="lede">{t.howIntro}</p>
-            </div>
-
-            <div className="homeProcessGrid editorialProcess">
-              {t.how.map(([title, text]) => (
-                <div className="homeProcessItem homeProcessItemRebuild" key={title}>
+      <section className="hwBlock hwMe">
+        <div className="hwInner hwMeRow">
+          <img src="/Alex-1200.jpg" alt="Alexander Åhman" width="1200" height="1467" loading="lazy" />
+          <div>
+            <h2>{t.consultingTitle}</h2>
+            <p>{t.consultingLede}</p>
+            <ul className="hwSteps">
+              {t.consulting.map(([title, text]) => (
+                <li key={title}>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 28 }}>
-        <div className="container">
-          <div className="kicker">{t.linksKicker}</div>
-          <h2 className="h2 homeSectionTitle homeSectionTitleSingle" style={{ marginTop: 10 }}>
-            {t.linksTitle}
-          </h2>
-          <div className="row exploreButtonRow" style={{ marginTop: 14 }}>
-            {t.links.map(([label, page]) => (
-              <Link className="btn btn-outline exploreButton" key={page} to={pagePath(page, lang)}>
-                {label}
-              </Link>
+      <section className="hwBlock">
+        <div className="hwInner hwFaqRow">
+          <h2>{t.howTitle}</h2>
+          <ol className="hwSteps isOnPaper">
+            {t.how.map(([title, text]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="section finalWorkbenchSection" style={{ paddingTop: 26 }}>
-        <div className="container">
-          <div className="homeFinal finalWorkbench">
-            <h2 className="h2 homeSectionTitle homeSectionTitleSingle">{t.finalTitle}</h2>
-            <p className="lede">{t.finalText}</p>
+      <Faq title={t.faqTitle} items={t.faq} />
 
-            <div className="row" style={{ marginTop: 14 }}>
-              <Link className="btn" to={pagePath("devKontakt", lang)}>
-                {t.ctaPrimary}
-              </Link>
-              {hasBooking ? (
-                <a className="btn btn-home-outline" href={BOOKING_URL} target="_blank" rel="noreferrer">
-                  {t.ctaBook}
-                </a>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      </section>
+      <EndCta
+        title={t.finalTitle}
+        text={t.finalText}
+        primaryTo={pagePath("devKontakt", lang)}
+        primaryLabel={t.ctaPrimary}
+        secondaryTo={pagePath("devProjekt", lang)}
+        secondaryLabel={t.allWork}
+      >
+        {BOOKING_URL ? (
+          <a className="hwLink" href={BOOKING_URL} target="_blank" rel="noreferrer">
+            {t.ctaBook}
+          </a>
+        ) : null}
+        <Link className="hwLink" to={pagePath("devOm", lang)}>
+          {t.about}
+        </Link>
+      </EndCta>
     </>
   );
 }

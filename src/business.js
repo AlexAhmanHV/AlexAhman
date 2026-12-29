@@ -25,7 +25,7 @@ export const businessJsonLd = {
   "@id": `${SITE_URL}/#business`,
   name: BUSINESS.name,
   description:
-    "Hemsidor och webbutveckling för företag och föreningar i Västervik med omnejd: nya hemsidor, modernisering, teknisk SEO och webbappar.",
+    "Hemsidor och webbutveckling för företag och föreningar i Västervik med omnejd: nya hemsidor, modernisering, teknisk SEO och webbappar. Även konsultuppdrag inom systemutveckling.",
   url: SITE_URL,
   logo: `${SITE_URL}/favicon.svg`,
   image: `${SITE_URL}/Alex-1200.jpg`,
